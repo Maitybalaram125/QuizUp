@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play Quizzes</title>
+<style>
+:root{--ink:#20243d;--muted:#858ba3;--purple:#7657f5}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(circle at 8% 4%,#d8c2ff 0,transparent 30%),radial-gradient(circle at 95% 22%,#baf5ff 0,transparent 29%),radial-gradient(circle at 15% 85%,#ffd5ee 0,transparent 30%),linear-gradient(135deg,#f2eaff,#e3f2ff 55%,#fff0fa);background-attachment:fixed;color:var(--ink);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:-30%;z-index:-1;pointer-events:none;background:conic-gradient(from 0deg,transparent,#a78bfa22,#5eead422,transparent,#fb718522,transparent);filter:blur(35px);animation:bgDrift 24s linear infinite}
+button{font:inherit}
+main{max-width:760px;margin:auto;padding:20px 17px 110px}
+.hero{position:relative;display:flex;align-items:center;gap:14px;padding:68px 18px 20px;background:linear-gradient(125deg,#ffffffed,#f3e4ffed 48%,#d9faffed);border:1px solid #ffffff;border-radius:28px;box-shadow:0 18px 45px #6d60d52b,inset 0 1px #fff;margin-bottom:25px;overflow:hidden;animation:heroFloat 6s ease-in-out infinite}
+.hero:before{content:"";position:absolute;width:230px;height:230px;right:-90px;bottom:-130px;border-radius:50%;background:linear-gradient(135deg,#53dcff9c,#a88aff88,#ff9bd566);filter:blur(2px);animation:orb 6s ease-in-out infinite alternate;pointer-events:none}
+.avatar{width:70px;height:70px;flex:0 0 70px;border-radius:22px;object-fit:cover;background:#e7e5ff;border:3px solid white;box-shadow:0 8px 25px #5545a355;position:relative}
+.greeting{min-width:0;flex:1;position:relative}
+.hello{font-size:10px;font-weight:900;letter-spacing:1.4px;color:#7b69bd;margin-bottom:5px}
+.greeting h1{font-size:clamp(16px,4.5vw,25px);line-height:1.12;margin:0;font-weight:900;letter-spacing:-.4px;white-space:nowrap;overflow:visible}
+.greeting h1 span{color:#7048ed;white-space:nowrap;text-shadow:0 2px 12px #8d72f566}
+.subline{margin-top:7px;font-size:12px;color:#747b9b;line-height:1.3}
+.balance{position:absolute;top:13px;right:13px;z-index:2;display:flex;align-items:center;gap:6px;background:linear-gradient(120deg,#fff4a8,#ffd45e,#ffec9b,#ffe18a);background-size:250% 100%;border:1px solid #ffc928;border-radius:999px;padding:8px 11px;color:#805300;font-size:11px;font-weight:850;white-space:nowrap;box-shadow:0 8px 22px #dba52a45;animation:balanceGlow 2.2s ease-in-out infinite, goldFlow 5s linear infinite}
+.balance strong{font-size:12px}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:0 2px 17px}
+.section-head h2{margin:0;font-size:26px;letter-spacing:-1px;font-weight:950;background:linear-gradient(90deg,#29214f,#7c3aed,#0891b2,#ec4899);background-size:220% auto;background-clip:text;-webkit-background-clip:text;color:transparent;animation:titleFlow 6s linear infinite}
+.section-head p{margin:0;color:#737b9c;font-size:12px;text-align:right;line-height:1.4}
+.prompt{display:flex;align-items:center;gap:11px;background:linear-gradient(110deg,#ffffff,#f0e4ff 55%,#dcfbff);padding:13px 14px;border:1px solid #ffffff;border-radius:19px;margin-bottom:19px;box-shadow:0 12px 28px #6457c326;animation:promptFloat 5.2s ease-in-out infinite}
+.prompt-icon{width:38px;height:38px;flex-shrink:0;border-radius:13px;background:linear-gradient(135deg,#ffe45f,#ff8ed2,#9c8cff);background-size:200% 200%;display:grid;place-items:center;font-size:19px;box-shadow:0 7px 18px #e8a8ca66;animation:twinkle 2s ease-in-out infinite,iconColor 5s linear infinite}
+.prompt-copy{font-size:12px;color:#737b96;flex:1}
+.prompt-copy strong{display:block;color:#343750;font-size:13px;margin-bottom:2px}
+.tag{background:linear-gradient(135deg,#a7ffd2,#62f0b4);color:#047746;border-radius:999px;padding:8px 10px;font-size:10px;font-weight:900;white-space:nowrap;box-shadow:0 5px 14px #10b98130}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.category{position:relative;overflow:hidden;min-height:210px;border:1px solid #ffffffed;border-radius:26px;padding:19px 17px 17px;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 15px 32px #303b6524,inset 0 1px #ffffffd0;transition:transform .28s ease,box-shadow .28s ease,filter .28s ease;background-image:linear-gradient(145deg,#ffffff75,transparent 53%);isolation:isolate;animation:cardIn .65s both,cardFloat 5s ease-in-out infinite;will-change:transform}
+.category:nth-child(2){animation-delay:.06s,.5s}.category:nth-child(3){animation-delay:.12s,1.1s}.category:nth-child(4){animation-delay:.18s,1.7s}.category:nth-child(5){animation-delay:.24s,2.3s}
+.category:before{content:"";position:absolute;width:165px;height:165px;border-radius:50%;right:-60px;top:-75px;background:linear-gradient(135deg,#ffffffa8,#ffffff32);z-index:-1;transition:transform .45s;animation:orbPulse 4.5s ease-in-out infinite}
+.category:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 15%,#ffffff80 48%,transparent 75%);transform:translateX(-150%);z-index:-1;animation:cardShine 6.5s ease-in-out infinite}
+.category:nth-child(2):after{animation-delay:1.1s}.category:nth-child(3):after{animation-delay:2.2s}.category:nth-child(4):after{animation-delay:3.3s}.category:nth-child(5):after{animation-delay:4.4s}
+.category:active{transform:scale(.965)}
+.category:hover{transform:translateY(-7px) scale(1.015);box-shadow:0 22px 42px #303b6538;filter:saturate(1.2)}
+.category:hover:before{transform:scale(1.3)}
+.cat-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.emoji{font-size:43px;line-height:1;filter:drop-shadow(0 8px 8px #00000030);animation:float 3.1s ease-in-out infinite}
+.category:nth-child(2) .emoji{animation-delay:.35s}.category:nth-child(3) .emoji{animation-delay:.7s}.category:nth-child(4) .emoji{animation-delay:1s}.category:nth-child(5) .emoji{animation-delay:1.3s}
+.count{font-size:11px;font-weight:900;padding:8px 10px;border-radius:999px;background:#ffffffed;box-shadow:0 6px 16px #00000012;white-space:nowrap}
+.cat-bottom{margin-top:32px}
+.category h3{font-size:22px;letter-spacing:-.6px;margin:0 0 7px;font-weight:950;text-shadow:0 1px 0 #ffffff45}
+.cat-foot{display:flex;align-items:center;justify-content:space-between;color:#4c5879;font-size:13px;font-weight:700}
+.arrow{font-size:24px;transition:transform .2s}.category:hover .arrow{transform:translateX(5px)}
+.gk{background-color:#62d8ff;color:#075f91}.gk .count{color:#007eaf}
+.math{background-color:#58e5a5;color:#075f39}.math .count{color:#078e55}
+.puzzle{background-color:#b58aff;color:#4c249f}.puzzle .count{color:#7444db}
+.english{background-color:#ffab79;color:#8d3510}.english .count{color:#d65a1e}
+.brain{background-color:#929fff;color:#30399e}.brain .count{color:#5556d9}
+.mini-note{text-align:center;color:#858ba5;font-size:11px;margin:22px 0 0}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:8;background:#ffffffed;backdrop-filter:blur(18px);border-top:1px solid #e9ebf4;display:flex;justify-content:center;padding:8px 10px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -8px 25px #7c6de218}
+.nav-inner{width:100%;max-width:600px;display:grid;grid-template-columns:repeat(3,1fr)}
+.nav-item{text-decoration:none;color:#969bb0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;padding:7px;border-radius:15px;font-size:11px;font-weight:800;transition:background .2s,color .2s,transform .2s}
+.nav-item .nav-icon{font-size:22px;line-height:1.1}
+.nav-item.active{color:#7048ed;background:linear-gradient(135deg,#eee0ff,#dce8ff);box-shadow:inset 0 1px #fff,0 4px 14px #8061ef20}
+.nav-item:active{transform:scale(.96)}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(4deg)}}
+@keyframes orb{from{transform:translate(0,0) scale(.9)}to{transform:translate(-42px,-24px) scale(1.15)}}
+@keyframes balanceGlow{0%,100%{box-shadow:0 8px 22px #dba52a35;transform:translateY(0)}50%{box-shadow:0 10px 30px #ffb70070;transform:translateY(-3px)}}
+@keyframes twinkle{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(9deg) scale(1.1)}}
+@keyframes cardIn{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
+@keyframes cardFloat{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@keyframes cardShine{0%,65%,100%{transform:translateX(-150%)}82%{transform:translateX(150%)}}
+@keyframes orbPulse{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.18);opacity:1}}
+@keyframes heroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes promptFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes titleFlow{to{background-position:220% center}}
+@keyframes goldFlow{to{background-position:250% center}}
+@keyframes iconColor{to{background-position:200% 200%}}
+@keyframes bgDrift{to{transform:rotate(360deg)}}
+@media(max-width:390px){main{padding:14px 12px 100px}.hero{gap:9px;padding:64px 13px 17px;border-radius:23px}.avatar{width:57px;height:57px;flex-basis:57px;border-radius:18px}.balance{top:11px;right:10px;font-size:10px;padding:7px 9px;gap:4px}.balance strong{font-size:11px}.greeting h1{font-size:clamp(15px,4.3vw,19px);letter-spacing:-.5px}.hello{font-size:9px}.subline{font-size:11px}.grid{gap:11px}.category{min-height:190px;padding:15px;border-radius:22px}.emoji{font-size:36px}.category h3{font-size:20px}.count{font-size:10px;padding:7px 8px}.section-head h2{font-size:24px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+<img class="avatar" id="avatar" src="https://placehold.co/160x160/e9e4ff/7657ef?text=IP" alt="Profile photo">
+<div class="greeting">
+<div class="hello">WELCOME BACK</div>
+<h1>Hi, <span id="userName">Player</span>!</h1>
+<div class="subline">Ready for a little brain workout?</div>
+</div>
+<div class="balance">🪙 <span>Balance</span> <strong id="balance">₹0.00</strong></div>
+</section>
+<div class="section-head">
+<h2>Play quizzes</h2>
+<p>Win demo coins<br>with every quiz</p>
+</div>
+<div class="prompt">
+<div class="prompt-icon">✨</div>
+<div class="prompt-copy"><strong>Pick your challenge</strong>Choose a category and start playing</div>
+<div class="tag">LET'S GO</div>
+</div>
+<section class="grid">
+<button class="category gk" onclick="openCategory('GK')"><div class="cat-top"><span class="emoji">🌍</span><span class="count">1 new</span></div><div class="cat-bottom"><h3>GK</h3><div class="cat-foot"><span>1 to play</span><span class="arrow">→</span></div></div></button>
+<button class="category math" onclick="openCategory('Maths')"><div class="cat-top"><span class="emoji">🔢</span><span class="count">7 new</span></div><div class="cat-bottom"><h3>Maths</h3><div class="cat-foot"><span>7 to play</span><span class="arrow">→</span></div></div></button>
+<button class="category puzzle" onclick="openCategory('Puzzles')"><div class="cat-top"><span class="emoji">🧩</span><span class="count">5 new</span></div><div class="cat-bottom"><h3>Puzzles</h3><div class="cat-foot"><span>5 to play</span><span class="arrow">→</span></div></div></button>
+<button class="category english" onclick="openCategory('English')"><div class="cat-top"><span class="emoji">📚</span><span class="count">3 new</span></div><div class="cat-bottom"><h3>English</h3><div class="cat-foot"><span>3 to play</span><span class="arrow">→</span></div></div></button>
+<button class="category brain" onclick="openCategory('Brain Mix')"><div class="cat-top"><span class="emoji">🧠</span><span class="count">7 new</span></div><div class="cat-bottom"><h3>Brain Mix</h3><div class="cat-foot"><span>7 to play</span><span class="arrow">→</span></div></div></button>
+</section>
+<p class="mini-note">Quiz rewards are demo credits only</p>
+</main>
+<nav class="bottom-nav"><div class="nav-inner">
+<a class="nav-item" href="index.html"><span class="nav-icon">⌂</span>Home</a>
+<a class="nav-item active" href="quiz.html"><span class="nav-icon">▣</span>Tasks</a>
+<a class="nav-item" href="profile.html"><span class="nav-icon">♙</span>Profile</a>
+</div></nav>
+<script>
+const PROFILE_KEY="internetPayProfile", BALANCE_KEY="mainDemoWalletBalance";
+function updateBalance(){const n=Number(localStorage.getItem(BALANCE_KEY)||0);document.getElementById("balance").textContent="₹"+n.toFixed(2)}
+function updateProfile(){try{const p=JSON.parse(localStorage.getItem(PROFILE_KEY)||"{}");document.getElementById("userName").textContent=(p.name||"Player").trim()||"Player";if(p.photo)document.getElementById("avatar").src=p.photo}catch(e){}}
+function openCategory(c){location.href="questions.html?category="+encodeURIComponent(c)}
+window.addEventListener("storage",()=>{updateBalance();updateProfile()});
+window.addEventListener("pageshow",()=>{updateBalance();updateProfile()});
+updateBalance();updateProfile();
+</script>
+</body>
+</html>
