@@ -1,98 +1,459 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Withdrawal</title>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#e8eeea;color:#17251d;padding:14px}
-.panel{max-width:600px;margin:auto;background:#fff;border-radius:25px;padding:22px 18px;box-shadow:0 15px 40px #0001}
+body{
+ font-family:Arial,sans-serif;
+ background:linear-gradient(145deg,#e9f2ff,#f3eaff,#e4fff3);
+ color:#17251d;padding:14px;padding-bottom:110px
+}
+.panel{
+ max-width:600px;margin:auto;background:#fff;border-radius:25px;
+ padding:22px 18px;box-shadow:0 15px 40px #0001
+}
 .header{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
 .header h1{font-size:23px}
 .close{border:0;background:#f0f5f2;width:42px;height:42px;border-radius:50%;font-size:22px;cursor:pointer}
-label{display:block;font-weight:bold;font-size:16px;margin:20px 0 10px}
-input{width:100%;padding:16px;font-size:17px;border:2px solid #dce9e0;border-radius:16px;outline:none}
-input:focus{border-color:#0ba85a}
-.amounts{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:13px}
-.amounts button{padding:13px 3px;border:2px solid #d9f0e1;background:#eff9f2;border-radius:13px;font-size:14px;font-weight:bold;color:#078447;cursor:pointer}
-.amounts button.selected{background:#0ba85a;color:white}
-.note{margin-top:17px;color:#78877e;line-height:1.5;font-size:12px}
-.confirm{width:100%;padding:17px;border:0;border-radius:16px;background:#08a957;color:white;font-size:17px;font-weight:bold;margin-top:20px;cursor:pointer}
+label{display:block;font-weight:bold;font-size:15px;margin:20px 0 10px}
+input{width:100%;padding:16px;font-size:16px;border:2px solid #e0e8f2;border-radius:16px;outline:none}
+input:focus{border-color:#7c4dff;box-shadow:0 0 0 3px #7c4dff15}
+
+.balance-card{
+ display:flex;align-items:center;gap:15px;padding:20px;
+ margin:5px 0 24px;border-radius:23px;
+ background:linear-gradient(120deg,#c5ffe0,#b8e8ff,#e8d4ff,#caffdc);
+ background-size:300% 300%;
+ border:1px solid #a8e9d0;
+ box-shadow:0 12px 30px #27c98730;
+ animation:gradient 7s ease infinite,float 3s ease-in-out infinite
+}
+.balance-icon{
+ width:55px;height:55px;flex:0 0 55px;border-radius:18px;
+ display:grid;place-items:center;
+ background:linear-gradient(135deg,#00d68f,#008cdb,#7445ff);
+ box-shadow:0 7px 18px #536bff40
+}
+.balance-icon svg{width:32px;height:32px}
+.balance-title{font-size:12px;font-weight:bold;color:#376d5c;margin-bottom:7px}
+.balance-amount{font-size:clamp(24px,6vw,32px);font-weight:900;color:#087b51}
+.balance-caption{font-size:11px;color:#6e8c7c;margin-top:5px}
+@keyframes gradient{50%{background-position:100% 50%}}
+@keyframes float{50%{transform:translateY(-4px)}}
+
+.amounts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:13px}
+.amounts button{
+ padding:13px 2px;border:1px solid #dce4ff;
+ background:linear-gradient(145deg,#f3f0ff,#edfaff);
+ border-radius:13px;font-size:14px;font-weight:bold;color:#6541c7;
+ cursor:pointer;transition:.2s
+}
+.amounts button.selected{
+ background:linear-gradient(135deg,#7445ff,#258bff);
+ color:white;border-color:transparent;transform:scale(1.04);
+ box-shadow:0 5px 15px #7145ff35
+}
+.note{margin-top:15px;color:#78877e;line-height:1.6;font-size:12px}
+.confirm{
+ width:100%;padding:17px;border:0;border-radius:16px;
+ background:linear-gradient(120deg,#00bd82,#078cde,#7549ee);
+ color:white;font-size:16px;font-weight:bold;margin-top:20px;
+ cursor:pointer;box-shadow:0 8px 20px #4679db30
+}
 .confirm:disabled{opacity:.6}
-
-/* Animated, premium balance card */
-.balance-card{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:14px;min-height:100px;padding:20px 19px;margin:4px 0 23px;border:2px solid #7be7a8;border-radius:23px;background:linear-gradient(120deg,#c9ffdc 0%,#8ff0b8 27%,#d7fff0 52%,#a3f7c4 76%,#eafff1 100%);background-size:220% 220%;box-shadow:0 12px 30px rgba(0,190,93,.25),0 0 0 4px rgba(35,220,119,.09),inset 0 2px 0 rgba(255,255,255,.95);animation:balanceFloat 2.8s ease-in-out infinite,balanceGlow 2.1s ease-in-out infinite, balanceGradient 6s ease infinite}
-.balance-card:before{content:"";position:absolute;z-index:-1;top:-45%;left:-65%;width:48%;height:190%;transform:rotate(22deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),rgba(255,255,255,.28),transparent);animation:balanceShine 3.2s ease-in-out infinite}
-.balance-card:after{content:"";position:absolute;right:-24px;top:-35px;width:115px;height:115px;border-radius:50%;background:radial-gradient(circle,rgba(34,197,94,.13),transparent 68%);z-index:-1}
-.balance-icon{flex:0 0 52px;width:52px;height:52px;display:grid;place-items:center;border-radius:17px;background:linear-gradient(145deg,#00e676,#00a84f 55%,#08783d);color:white;font-size:29px;font-weight:800;box-shadow:0 7px 20px #07934a55,0 0 0 4px #ffffff88;animation:coinBob 1.9s ease-in-out infinite,coinPulse 2s ease-in-out infinite}
-.balance-copy{min-width:0}
-.balance-title{font-size:13px;font-weight:800;letter-spacing:.45px;color:#17643a;margin-bottom:7px;text-shadow:0 1px 0 #ffffffb5}
-.balance-amount{font-size:clamp(23px,5.8vw,31px);font-weight:900;line-height:1.1;color:#006b35;letter-spacing:-.6px;text-shadow:0 2px 0 #ffffffb8,0 0 18px #ffffff80}
-.balance-caption{font-size:11px;color:#70917d;margin-top:6px}
-@keyframes balanceFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.012)}}
-@keyframes balanceGradient{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
-@keyframes coinPulse{0%,100%{box-shadow:0 7px 20px #07934a55,0 0 0 4px #ffffff88}50%{box-shadow:0 9px 27px #07934a70,0 0 0 7px #ffffff55}}
-@keyframes balanceGlow{0%,100%{box-shadow:0 10px 24px rgba(0,190,93,.18),0 0 0 3px rgba(35,220,119,.07),inset 0 2px 0 #ffffffed}50%{box-shadow:0 16px 36px rgba(0,190,93,.34),0 0 0 7px rgba(35,220,119,.13),inset 0 2px 0 #ffffff}}
-@keyframes balanceShine{0%,15%{left:-70%;opacity:0}30%{opacity:.8}52%,100%{left:135%;opacity:0}}
-@keyframes coinBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-2px) rotate(3deg)}}
-@media(prefers-reduced-motion:reduce){.balance-card,.balance-card:before,.balance-icon{animation:none}}
-
-.overlay{position:fixed;inset:0;background:rgba(12,28,20,.66);backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:16px;z-index:5}
-.popup{position:relative;overflow:hidden;background:white;width:100%;max-width:370px;padding:23px 19px;border-radius:24px;text-align:center;box-shadow:0 25px 80px #0004;animation:modalIn .42s cubic-bezier(.2,1.15,.4,1)}
-@keyframes modalIn{0%{transform:translateY(18px) scale(.88);opacity:0}100%{transform:translateY(0) scale(1);opacity:1}}
-.spinner{width:48px;height:48px;border:5px solid #e4eee7;border-top-color:#08a957;border-radius:50%;margin:0 auto 17px;animation:spin 1s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.badge-stage{height:82px;position:relative;display:flex;align-items:center;justify-content:center;margin:0 auto 8px}
-.badge-rays{position:absolute;width:88px;height:88px;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(67,184,242,.13) 0deg 9deg,transparent 9deg 18deg);animation:rays 24s linear infinite}
-@keyframes rays{to{transform:rotate(360deg)}}
-.badge-halo{position:absolute;width:65px;height:65px;border-radius:50%;background:#50bdf2;opacity:.18;animation:halo 2s ease-out infinite}
-@keyframes halo{0%{transform:scale(.88);opacity:.25}100%{transform:scale(1.55);opacity:0}}
-.verified-badge{position:relative;width:62px;height:62px;filter:drop-shadow(0 3px 4px #2b9bd326);animation:badgeEnter .55s cubic-bezier(.2,1.4,.5,1) both}
-.verified-badge svg{width:100%;height:100%}
-@keyframes badgeEnter{0%{transform:scale(.45);opacity:0}75%{transform:scale(1.08);opacity:1}100%{transform:scale(1);opacity:1}}
-.check-path{stroke-dasharray:100;stroke-dashoffset:100;animation:drawCheck .5s .25s ease forwards}
-@keyframes drawCheck{to{stroke-dashoffset:0}}
-.popup h2{font-size:21px;margin-bottom:16px;color:#18251d}
-.details{background:#f6faf7;border:1px solid #e4eee7;border-radius:15px;padding:12px;text-align:left}
-.detail-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:9px 0;font-size:13px;border-bottom:1px solid #e7eee9}
-.detail-row:last-child{border-bottom:0}
-.detail-row span:first-child{color:#75847a;flex-shrink:0}
-.detail-row strong{text-align:right;overflow-wrap:anywhere;font-size:13px}
-.demo-status{color:#079b52}
-.popup button{width:100%;padding:15px;border:0;border-radius:14px;background:linear-gradient(135deg,#08a957,#079348);color:white;font-weight:bold;font-size:16px;margin-top:18px;cursor:pointer;box-shadow:0 5px 14px #08a95730}
-.popup-note{font-size:11px;color:#7d887f;line-height:1.5;margin-top:12px}
-.hidden{display:none!important}
 .status{font-size:11px;color:#8a958e;margin-top:14px;text-align:center}
-.confetti-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
-.popup>*:not(.confetti-layer){position:relative;z-index:1}
-.confetti-piece{position:absolute;top:-14px;left:var(--x);width:var(--w);height:var(--h);background:var(--c);border-radius:var(--r);opacity:0;animation:confettiDrop var(--dur) cubic-bezier(.15,.65,.3,1) var(--delay) forwards;will-change:transform,opacity}
-@keyframes confettiDrop{0%{transform:translate3d(0,-8px,0) rotate(0deg);opacity:0}8%{opacity:1}65%{opacity:1}100%{transform:translate3d(var(--drift),430px,0) rotate(var(--spin));opacity:0}}
-@media(max-width:380px){.panel{padding:19px 14px}.header h1{font-size:21px}.amounts button{font-size:12px;padding:12px 2px}.popup{padding:21px 15px}.detail-row{font-size:12px}.detail-row strong{font-size:12px}.balance-card{padding:17px 14px;gap:11px}.balance-icon{width:46px;height:46px;flex-basis:46px;font-size:25px}.balance-title{font-size:12px}}
-</style></head><body>
-<div class="panel"><div class="header"><h1>Withdraw Money</h1><button class="close" onclick="location.href='index.html'">×</button></div>
-<div class="balance-card" aria-live="polite">
-  <div class="balance-icon" aria-hidden="true">₹</div>
-  <div class="balance-copy">
-    <div class="balance-title">AVAILABLE BALANCE</div>
-    <div class="balance-amount" id="balance">₹0.00</div>
-    <div class="balance-caption">Ready for withdrawal</div>
-  </div>
+
+.history{margin-top:28px}
+.history-heading{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.history-heading h2{font-size:18px}
+.history-icon{
+ width:40px;height:40px;border-radius:13px;
+ display:grid;place-items:center;background:#eee5ff
+}
+.history-icon svg{width:24px;height:24px}
+.history-list{display:flex;flex-direction:column;gap:11px}
+.history-item{
+ display:flex;align-items:center;gap:12px;
+ padding:13px;border:1px solid #edf0f6;border-radius:16px;
+ background:linear-gradient(120deg,#fff,#f8faff)
+}
+.history-symbol{
+ width:42px;height:42px;flex-shrink:0;border-radius:14px;
+ display:grid;place-items:center;background:#fff0e9
+}
+.history-symbol svg{width:24px;height:24px}
+.history-info{flex:1;min-width:0}
+.history-info strong{display:block;font-size:13px}
+.history-info small{display:block;font-size:11px;color:#8b9690;margin-top:5px;overflow-wrap:anywhere}
+.history-amount{text-align:right;font-size:13px;font-weight:bold;color:#e16a43}
+.history-status{font-size:10px;color:#b07b17;margin-top:5px}
+.empty-history{text-align:center;padding:25px;color:#929c96;font-size:13px;background:#f8faf9;border-radius:16px}
+
+.bottom-nav{
+ position:fixed;left:0;right:0;bottom:0;height:78px;
+ background:linear-gradient(110deg,#21104b,#32146a,#21104b);
+ display:flex;align-items:center;justify-content:space-around;
+ padding:0 5px 5px;z-index:4;box-shadow:0 -7px 25px #1b0c3b30;
+ border-radius:20px 20px 0 0
+}
+.nav-item{
+ flex:1;display:flex;flex-direction:column;align-items:center;
+ justify-content:center;gap:4px;text-decoration:none;
+ color:#c8b9e8;font-size:10px;font-weight:700;height:100%;
+ position:relative
+}
+.nav-icon{width:25px;height:25px;display:grid;place-items:center}
+.nav-icon svg{width:23px;height:23px}
+.nav-item.active{color:#fff}
+.nav-item.active:after{
+ content:"";position:absolute;bottom:8px;width:22px;height:3px;
+ background:#61e8c1;border-radius:5px
+}
+.nav-play{
+ width:57px;height:57px;flex:0 0 57px;border-radius:50%;
+ margin-top:-27px;background:linear-gradient(145deg,#a77bff,#7138d9);
+ border:4px solid #e8eeea;box-shadow:0 5px 16px #13082f70;
+ color:white!important
+}
+.nav-play .nav-icon svg{width:25px;height:25px}
+
+.overlay{
+ position:fixed;inset:0;background:#0c1c14aa;backdrop-filter:blur(5px);
+ display:flex;align-items:center;justify-content:center;padding:16px;z-index:10
+}
+.popup{
+ background:white;width:100%;max-width:370px;padding:24px 19px;
+ border-radius:24px;text-align:center;box-shadow:0 25px 80px #0004;
+ animation:modalIn .35s ease
+}
+@keyframes modalIn{from{transform:scale(.88);opacity:0}to{transform:scale(1);opacity:1}}
+.popup h2{font-size:21px;margin-bottom:15px;color:#18251d}
+.spinner{
+ width:48px;height:48px;border:5px solid #e4eee7;
+ border-top-color:#08a957;border-radius:50%;margin:0 auto 17px;
+ animation:spin 1s linear infinite
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.popup-icon{width:75px;height:75px;margin:0 auto 14px}
+.popup-icon svg{width:100%;height:100%}
+.details{background:#f6faf7;border:1px solid #e4eee7;border-radius:15px;padding:12px;text-align:left}
+.detail-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;font-size:13px;border-bottom:1px solid #e7eee9}
+.detail-row:last-child{border-bottom:0}
+.detail-row span{color:#75847a}
+.detail-row strong{text-align:right;overflow-wrap:anywhere;font-size:12px}
+.pending-status{color:#b07b17}
+.popup button{
+ width:100%;padding:15px;border:0;border-radius:14px;
+ background:linear-gradient(135deg,#08a957,#1689db);
+ color:white;font-weight:bold;font-size:16px;margin-top:18px;cursor:pointer
+}
+.hidden{display:none!important}
+.error-symbol{font-size:48px;color:#ef5252;margin-bottom:10px}
+@media(max-width:380px){
+ .panel{padding:18px 13px}.amounts{gap:7px}
+ .amounts button{font-size:12px;padding:12px 1px}
+ .balance-card{padding:16px}.balance-icon{width:47px;height:47px;flex-basis:47px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+
+<body>
+<div class="panel">
+
+<div class="header">
+<h1>Withdraw Money</h1>
+<button class="close" onclick="location.href='index.html'" aria-label="Close">×</button>
 </div>
-<label for="amount">Enter Amount (₹)</label><input id="amount" type="number" min="100" step="1" placeholder="Minimum ₹100">
-<div class="amounts"><button onclick="pick(100,this)">₹100</button><button onclick="pick(200,this)">₹200</button><button onclick="pick(300,this)">₹300</button><button onclick="pick(500,this)">₹500</button><button onclick="pick(1000,this)">₹1K</button><button onclick="pick(2000,this)">₹2K</button><button onclick="pick(5000,this)">₹5K</button><button onclick="pick(10000,this)">₹10K</button></div>
-<label for="upi">Enter your UPI ID</label><input id="upi" type="text" placeholder="Enter your@upi" autocomplete="off">
-<div class="note">"Note: Bank transfers usually take 24 hours to process". Minimum withdrawal is ₹100.</div><button class="confirm" id="confirmBtn" onclick="confirmWithdrawal()">Confirm Withdrawal</button><div class="status">Digital Lending Apps • RBI Registered🇮🇳</div></div>
-<div class="overlay hidden" id="processing"><div class="popup"><div class="spinner"></div><h2>Processing...</h2><p style="font-size:13px;color:#718077">Processing your withdrawal.</p></div></div>
-<div class="overlay hidden" id="success"><div class="popup"><div class="confetti-layer" id="confetti"></div>
-<div class="badge-stage"><div class="badge-rays"></div><div class="badge-halo"></div><div class="verified-badge"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="Verified"><path fill="#50BDF2" d="M50 2 C59 2 64 13 72 15 C80 17 90 11 96 19 C102 27 96 37 98 45 C100 53 110 59 106 68 C102 77 90 77 85 84 C80 91 82 103 73 107 C64 111 57 102 49 102 C41 102 34 111 25 107 C16 103 18 91 13 84 C8 77 -4 77 -8 68 C-12 59 -2 53 0 45 C2 37 -4 27 2 19 C8 11 18 17 26 15 C34 13 41 2 50 2" transform="translate(6 0) scale(.88 .92)"/><path class="check-path" d="M27 51 L43 67 L73 35" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
-<h2>Withdrawal Successful</h2><div class="details"><div class="detail-row"><span>Amount</span><strong id="successAmount">₹100.00</strong></div><div class="detail-row"><span>Payment method</span><strong>UPI 🇮🇳</strong></div><div class="detail-row"><span>Transaction ID</span><strong id="transactionId">000000</strong></div><div class="detail-row"><span>Date &amp; Time</span><strong id="transactionDate"></strong></div><div class="detail-row"><span>Status</span><strong class="demo-status">Successfully created </strong></div></div><p class="popup-note">"Your withdrawal request has been submitted. The amount will be credited to your bank account within 24 hours."</p><button onclick="location.href='index.html'">Done</button></div></div>
-<div class="overlay hidden" id="error"><div class="popup"><div style="font-size:42px;color:#e34b4b;margin-bottom:12px">!</div><h2>Unable to Process</h2><p id="errorText" style="font-size:13px;color:#68776d"></p><button onclick="closeError()">OK</button></div></div>
+
+<div class="balance-card" aria-live="polite">
+<div class="balance-icon">
+<svg viewBox="0 0 24 24" fill="none">
+<circle cx="12" cy="12" r="9" stroke="white" stroke-width="2"/>
+<path d="M15 8.5H10.5a2 2 0 0 0 0 4h3a2 2 0 0 1 0 4H8.5M12 6v12" stroke="white" stroke-width="2" stroke-linecap="round"/>
+</svg>
+</div>
+<div>
+<div class="balance-title">AVAILABLE BALANCE</div>
+<div class="balance-amount" id="balance">₹0.00</div>
+<div class="balance-caption">Available wallet balance</div>
+</div>
+</div>
+
+<label for="amount">Enter Amount (₹)</label>
+<input id="amount" type="number" min="100" step="1" placeholder="Minimum ₹100">
+
+<div class="amounts">
+<button onclick="pick(100,this)">₹100</button>
+<button onclick="pick(200,this)">₹200</button>
+<button onclick="pick(300,this)">₹300</button>
+<button onclick="pick(500,this)">₹500</button>
+<button onclick="pick(1000,this)">₹1K</button>
+<button onclick="pick(2000,this)">₹2K</button>
+<button onclick="pick(5000,this)">₹5K</button>
+<button onclick="pick(10000,this)">₹10K</button>
+</div>
+
+<label for="upi">UPI ID</label>
+<input id="upi" type="text" placeholder="enter your@upi" autocomplete="off">
+
+<div class="note">
+"Minimum withdrawal amount is ₹100. Winnings will be credited to your bank/UPI within 24 hours."
+</div>
+
+<button class="confirm" id="confirmBtn" onclick="confirmWithdrawal()">
+Submit Withdrawal Request
+</button>
+
+<div class="status">Withdrawal request history</div>
+
+<section class="history">
+<div class="history-heading">
+<div class="history-icon">
+<svg viewBox="0 0 24 24" fill="none">
+<path d="M4 5v5h5M4.5 9A8 8 0 1 1 4 13" stroke="#8050e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12 7v5l3 2" stroke="#16b8a0" stroke-width="2" stroke-linecap="round"/>
+</svg>
+</div>
+<h2>Withdrawal History</h2>
+</div>
+<div class="history-list" id="historyList"></div>
+</section>
+</div>
+
+<nav class="bottom-nav">
+<a href="index.html" class="nav-item">
+<span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M3 10.5 12 3l9 7.5M5.5 9v11h13V9M9 20v-6h6v6" stroke="#67e8f9" stroke-width="2" stroke-linejoin="round"/></svg></span><span>Home</span>
+</a>
+<a href="wallet.html" class="nav-item">
+<span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="15" rx="3" stroke="#ffd166" stroke-width="2"/><path d="M3 9h18M16 14h2" stroke="#ffd166" stroke-width="2" stroke-linecap="round"/></svg></span><span>Wallet</span>
+</a>
+<a href="quiz.html" class="nav-item nav-play">
+<span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M7 4.5 19 12 7 19.5v-15Z" fill="#fff" stroke="#fff" stroke-linejoin="round"/></svg></span><span>Play</span>
+</a>
+<a href="withdrawal.html" class="nav-item active">
+<span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v13m0 0 5-5m-5 5-5-5M4 19h16" stroke="#ff8fab" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Withdraw</span>
+</a>
+<a href="profile.html" class="nav-item">
+<span class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="#a5b4fc" stroke-width="2"/><path d="M4 21a8 8 0 0 1 16 0" stroke="#a5b4fc" stroke-width="2" stroke-linecap="round"/></svg></span><span>Profile</span>
+</a>
+</nav>
+
+<div class="overlay hidden" id="processing">
+<div class="popup">
+<div class="spinner"></div>
+<h2>Submitting Request...</h2>
+<p style="font-size:13px;color:#718077">Please wait.</p>
+</div>
+</div>
+
+<div class="overlay hidden" id="success">
+<div class="popup">
+<div class="popup-icon">
+<svg viewBox="0 0 100 100">
+<circle cx="50" cy="50" r="46" fill="#e8dcff"/>
+<circle cx="50" cy="50" r="35" fill="#22c55e"/>
+<path d="M30 51 44 65 70 36" stroke="white" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</div>
+<h2>Request Submitted</h2>
+<div class="details">
+<div class="detail-row"><span>Amount</span><strong id="successAmount">₹100</strong></div>
+<div class="detail-row"><span>Payment Method</span><strong>UPI🇮🇳</strong></div>
+<div class="detail-row"><span>Request ID</span><strong id="transactionId"></strong></div>
+<div class="detail-row"><span>Date</span><strong id="transactionDate"></strong></div>
+<div class="detail-row"><span>Status</span><strong class="pending-status">Credited to your bank account </strong></div>
+</div>
+<p style="font-size:11px;color:#7d887f;line-height:1.5;margin-top:12px">
+"Your withdrawal request has been submitted. The amount will be credited to your bank account within 24 hours."
+</p>
+<button onclick="closeSuccess()">Done</button>
+</div>
+</div>
+
+<div class="overlay hidden" id="error">
+<div class="popup">
+<div class="error-symbol">!</div>
+<h2>Unable to Process</h2>
+<p id="errorText" style="font-size:13px;color:#68776d"></p>
+<button onclick="closeError()">OK</button>
+</div>
+</div>
+
 <script>
-const WALLET_KEY="mainDemoWalletBalance",HISTORY_KEY="mainDemoWalletHistory",$=id=>document.getElementById(id);let withdrawalRunning=false;
-function getBalance(){return Number(localStorage.getItem(WALLET_KEY)||0)}function updateBalance(){$("balance").textContent="₹"+getBalance().toFixed(2)}
-function pick(value,button){$("amount").value=value;document.querySelectorAll(".amounts button").forEach(b=>b.classList.remove("selected"));button.classList.add("selected")}
-$("amount").addEventListener("input",()=>document.querySelectorAll(".amounts button").forEach(b=>b.classList.remove("selected")));
-function showError(message){$("errorText").textContent=message;$("error").classList.remove("hidden")}function closeError(){$("error").classList.add("hidden")}function validUPI(v){return /^[a-zA-Z0-9._-]{2,}@[a-zA-Z0-9]{2,}$/.test(v)}function makeTransactionId(){return +Date.now()+"-"+Math.floor(Math.random()*900+100)}
-function launchConfetti(){const layer=$("confetti");layer.innerHTML="";const colors=["#50bdf2","#08a957","#ffc857","#ff6b8a","#8b70f5","#35d6bd","#ff9257"];for(let i=0;i<64;i++){const p=document.createElement("i");p.className="confetti-piece";p.style.setProperty("--x",(Math.random()*100)+"%");p.style.setProperty("--w",(4+Math.random()*5)+"px");p.style.setProperty("--h",(6+Math.random()*8)+"px");p.style.setProperty("--c",colors[Math.floor(Math.random()*colors.length)]);p.style.setProperty("--r",Math.random()>.5?"50%":"2px");p.style.setProperty("--dur",(2.1+Math.random()*1.5)+"s");p.style.setProperty("--delay",(Math.random()*.55)+"s");p.style.setProperty("--drift",(-90+Math.random()*180)+"px");p.style.setProperty("--spin",(360+Math.random()*900)+"deg");layer.appendChild(p)}}
-function confirmWithdrawal(){if(withdrawalRunning)return;const amount=Number($("amount").value),upi=$("upi").value.trim();if(!Number.isFinite(amount)||amount<100){showError("Minimum demo withdrawal amount is ₹100.");return}if(!Number.isInteger(amount)){showError("Please enter a whole number amount.");return}if(!validUPI(upi)){showError("Please enter a valid UPI ID format.");return}const balance=getBalance();if(amount>balance){showError("Insufficient balance. Available: ₹"+balance.toFixed(2));return}withdrawalRunning=true;$("confirmBtn").disabled=true;$("processing").classList.remove("hidden");setTimeout(()=>{const updated=Number((getBalance()-amount).toFixed(2));localStorage.setItem(WALLET_KEY,updated.toFixed(2));let history=[];try{history=JSON.parse(localStorage.getItem(HISTORY_KEY)||"[]");if(!Array.isArray(history))history=[]}catch(e){history=[]}const now=new Date(),transactionId=makeTransactionId();history.unshift({title:"Demo Withdrawal",amount:-amount,date:now.toLocaleString(),upi,transactionId,type:"demo-withdrawal",status:"demo-recorded"});localStorage.setItem(HISTORY_KEY,JSON.stringify(history));$("successAmount").textContent="₹"+amount.toFixed(2);$("transactionId").textContent=transactionId;$("transactionDate").textContent=now.toLocaleString();$("processing").classList.add("hidden");$("success").classList.remove("hidden");launchConfetti();updateBalance();withdrawalRunning=false;$("confirmBtn").disabled=false},1800)}updateBalance();
-</script></body></html>
+const WALLET_KEY="mainDemoWalletBalance";
+const HISTORY_KEY="mainDemoWalletHistory";
+const $=id=>document.getElementById(id);
+let withdrawalRunning=false;
+
+function getBalance(){
+ return Number(localStorage.getItem(WALLET_KEY)||0);
+}
+
+function updateBalance(){
+ $("balance").textContent="₹"+getBalance().toFixed(2);
+}
+
+function pick(value,button){
+ $("amount").value=value;
+ document.querySelectorAll(".amounts button").forEach(b=>b.classList.remove("selected"));
+ button.classList.add("selected");
+}
+
+$("amount").addEventListener("input",()=>{
+ document.querySelectorAll(".amounts button").forEach(b=>b.classList.remove("selected"));
+});
+
+function showError(message){
+ $("errorText").textContent=message;
+ $("error").classList.remove("hidden");
+}
+function closeError(){
+ $("error").classList.add("hidden");
+}
+function closeSuccess(){
+ $("success").classList.add("hidden");
+}
+
+function validUPI(v){
+ return /^[a-zA-Z0-9._-]{2,}@[a-zA-Z0-9]{2,}$/.test(v);
+}
+
+function makeTransactionId(){
+ return "WD-"+Date.now()+"-"+Math.floor(Math.random()*900+100);
+}
+
+function getHistory(){
+ try{
+  const h=JSON.parse(localStorage.getItem(HISTORY_KEY)||"[]");
+  return Array.isArray(h)?h:[];
+ }catch(e){return []}
+}
+
+function renderHistory(){
+ const list=$("historyList");
+ const history=getHistory().filter(x=>x.type==="withdrawal");
+
+ if(!history.length){
+  list.innerHTML='<div class="empty-history">No withdrawal requests yet.</div>';
+  return;
+ }
+
+ list.innerHTML="";
+ history.slice(0,10).forEach(item=>{
+  const row=document.createElement("div");
+  row.className="history-item";
+
+  const symbol=document.createElement("div");
+  symbol.className="history-symbol";
+  symbol.innerHTML='<svg viewBox="0 0 24 24" fill="none"><path d="M12 3v13m0 0 5-5m-5 5-5-5M4 19h16" stroke="#ef8754" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  const info=document.createElement("div");
+  info.className="history-info";
+
+  const title=document.createElement("strong");
+  title.textContent="Withdrawal Request";
+
+  const date=document.createElement("small");
+  date.textContent=item.date||"Date unavailable";
+
+  const status=document.createElement("div");
+  status.className="history-status";
+  status.textContent="success";
+
+  info.append(title,date,status);
+
+  const amount=document.createElement("div");
+  amount.className="history-amount";
+  amount.textContent="-₹"+Math.abs(Number(item.amount)||0).toFixed(2);
+
+  row.append(symbol,info,amount);
+  list.appendChild(row);
+ });
+}
+
+function confirmWithdrawal(){
+ if(withdrawalRunning)return;
+
+ const amount=Number($("amount").value);
+ const upi=$("upi").value.trim();
+
+ if(!Number.isFinite(amount)||amount<100){
+  showError("Minimum withdrawal amount is ₹100.");
+  return;
+ }
+ if(!Number.isInteger(amount)){
+  showError("Please enter a whole number amount.");
+  return;
+ }
+ if(!validUPI(upi)){
+  showError("Please enter a valid UPI ID format.");
+  return;
+ }
+
+ const balance=getBalance();
+ if(amount>balance){
+  showError("Insufficient balance. Available: ₹"+balance.toFixed(2));
+  return;
+ }
+
+ withdrawalRunning=true;
+ $("confirmBtn").disabled=true;
+ $("processing").classList.remove("hidden");
+
+ setTimeout(()=>{
+  const currentBalance=getBalance();
+
+  if(amount>currentBalance){
+   $("processing").classList.add("hidden");
+   withdrawalRunning=false;
+   $("confirmBtn").disabled=false;
+   showError("Insufficient balance.");
+   return;
+  }
+
+  const updatedBalance=Number((currentBalance-amount).toFixed(2));
+  localStorage.setItem(WALLET_KEY,updatedBalance.toFixed(2));
+  updateBalance();
+
+  const history=getHistory();
+  const now=new Date();
+  const transactionId=makeTransactionId();
+
+  history.unshift({
+   title:"Withdrawal Request",
+   amount:-amount,
+   date:now.toLocaleString(),
+   upi:upi,
+   transactionId:transactionId,
+   type:"withdrawal",
+   status:"pending"
+  });
+
+  localStorage.setItem(HISTORY_KEY,JSON.stringify(history));
+
+  $("successAmount").textContent="₹"+amount.toFixed(2);
+  $("transactionId").textContent=transactionId;
+  $("transactionDate").textContent=now.toLocaleString();
+
+  $("processing").classList.add("hidden");
+  $("success").classList.remove("hidden");
+
+  renderHistory();
+
+  withdrawalRunning=false;
+  $("confirmBtn").disabled=false;
+ },900);
+}
+
+updateBalance();
+renderHistory();
+</script>
+
+</body>
+</html>
