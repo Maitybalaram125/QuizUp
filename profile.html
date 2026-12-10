@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Internet Pay - Profile</title>
+<title>My Profile</title>
 
 <style>
 *{box-sizing:border-box}
@@ -13,6 +13,7 @@ body{
   font-family:Arial,sans-serif;
   background:#f3f5fb;
   color:#222;
+  padding-bottom:110px;
 }
 header{
   background:linear-gradient(135deg,#5b4bff,#8c52ff);
@@ -67,7 +68,7 @@ label{
   font-weight:bold;
   font-size:14px;
 }
-button{
+.form-button{
   width:100%;
   padding:15px;
   border:none;
@@ -86,6 +87,86 @@ button{
   font-size:14px;
   margin:12px 0;
   min-height:20px;
+}
+
+/* SAME PURPLE + GOLD NAVIGATION */
+.bottom-nav{
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  z-index:20;
+  height:82px;
+  background:rgba(35,20,75,.97);
+  backdrop-filter:blur(18px);
+  border-top:1px solid #ffffff20;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:8px 5px calc(8px + env(safe-area-inset-bottom));
+  box-shadow:0 -8px 25px #24134b40;
+}
+.nav-inner{
+  width:100%;
+  max-width:600px;
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-around;
+}
+.nav-item{
+  flex:1;
+  min-width:0;
+  text-decoration:none;
+  color:#b8acd8;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  gap:4px;
+  padding:5px 2px;
+  font-size:11px;
+  font-weight:800;
+  transition:.2s;
+}
+.nav-item svg{
+  width:25px;
+  height:25px;
+  display:block;
+}
+.nav-item.active{
+  color:#ffdc27;
+}
+.nav-item:active{
+  transform:scale(.94);
+}
+.play-wrap{
+  flex:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.play-button{
+  width:67px;
+  height:67px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-top:-37px;
+  background:linear-gradient(145deg,#8c68ff,#5731c9);
+  border:4px solid #c9b8ff;
+  box-shadow:0 7px 22px #00000055,0 0 0 4px #ffffff12;
+  color:white;
+  text-decoration:none;
+}
+.play-button svg{
+  width:29px;
+  height:29px;
+  margin-left:3px;
+}
+@media(max-width:390px){
+  .container{padding:14px 12px}
 }
 </style>
 </head>
@@ -118,13 +199,62 @@ alt="Profile Photo">
 <label>Phone Number</label>
 <input id="phone" type="tel" placeholder="Enter phone number">
 
-<button onclick="saveProfile()">Save Profile</button>
-<button class="back" onclick="location.href='index.html'">
+<button class="form-button" onclick="saveProfile()">Save Profile</button>
+
+<button class="form-button back" onclick="location.href='index.html'">
 Back to Home
 </button>
 
 </div>
 </div>
+
+<!-- BOTTOM NAVIGATION -->
+<nav class="bottom-nav">
+<div class="nav-inner">
+
+<a class="nav-item" href="index.html">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="m3 10 9-7 9 7"/>
+<path d="M5 9v12h14V9"/>
+<path d="M9 21v-7h6v7"/>
+</svg>
+Home
+</a>
+
+<a class="nav-item" href="quiz.html">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<rect x="4" y="3" width="16" height="18" rx="2"/>
+<path d="M8 8h8M8 12h8M8 16h5"/>
+</svg>
+Quiz
+</a>
+
+<div class="play-wrap">
+<a class="play-button" href="quiz.html" aria-label="Play">
+<svg viewBox="0 0 24 24" fill="currentColor">
+<path d="M7 4.8c0-.8.9-1.3 1.6-.9l11 7.1c.6.4.6 1.3 0 1.7l-11 7.1c-.7.4-1.6-.1-1.6-.9V4.8Z"/>
+</svg>
+</a>
+</div>
+
+<a class="nav-item" href="wallet.html">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<rect x="3" y="5" width="18" height="15" rx="2"/>
+<path d="M3 9h18M16 14h2"/>
+</svg>
+Wallet
+</a>
+
+<a class="nav-item active" href="profile.html">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="12" cy="8" r="4"/>
+<path d="M4 21c0-4.2 3.6-7 8-7s8 2.8 8 7"/>
+</svg>
+Profile
+</a>
+
+</div>
+</nav>
 
 <script>
 const PROFILE_KEY = "internetPayProfile";
@@ -141,7 +271,7 @@ const avatar = document.getElementById("avatar");
 const photoInput = document.getElementById("photoInput");
 const statusBox = document.getElementById("status");
 
-function showStatus(message, color="#444"){
+function showStatus(message,color="#444"){
   statusBox.textContent = message;
   statusBox.style.color = color;
 }
@@ -216,7 +346,6 @@ function getCurrentFields(){
 function persistProfile(data){
   localStorage.setItem(PROFILE_KEY,JSON.stringify(data));
 
-  // Verify that the saved profile can be read back.
   const check = JSON.parse(localStorage.getItem(PROFILE_KEY) || "{}");
 
   if(check.photo !== data.photo){
@@ -242,7 +371,6 @@ photoInput.addEventListener("change",async function(){
     const updatedProfile = getCurrentFields();
     updatedProfile.photo = compressedPhoto;
 
-    // Save photo immediately, without requiring Save Profile.
     persistProfile(updatedProfile);
 
     avatar.src = compressedPhoto;
