@@ -4,210 +4,738 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Main Wallet</title>
+<title>QuizUp Wallet</title>
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: Arial, sans-serif;
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
 }
 
-body {
-  background: #f4f6fb;
-  color: #172033;
-  padding: 20px;
+:root{
+--gold:#ffdc27;
+--purple:#18004d;
+--light-purple:#a96cff;
 }
 
-.header {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 10px 0 25px;
+body{
+background:linear-gradient(160deg,#16004b,#270078,#100044);
+color:white;
+min-height:100vh;
+padding:20px 16px calc(115px + env(safe-area-inset-bottom));
 }
 
-.back {
-  border: none;
-  background: white;
-  padding: 12px 16px;
-  border-radius: 12px;
-  font-size: 20px;
-  cursor: pointer;
+/* Header */
+.header{
+display:flex;
+align-items:center;
+gap:14px;
+margin:10px 0 27px;
 }
 
-.header h2 {
-  font-size: 23px;
+.back{
+width:43px;
+height:43px;
+border:1px solid #ffffff25;
+border-radius:14px;
+background:#ffffff12;
+color:white;
+font-size:24px;
+cursor:pointer;
 }
 
-.wallet-card {
-  background: linear-gradient(135deg, #6657ff, #9b55e8);
-  color: white;
-  border-radius: 24px;
-  padding: 28px 24px;
-  box-shadow: 0 12px 30px #7962e633;
+.header h2{
+font-size:24px;
+font-weight:900;
 }
 
-.wallet-card p {
-  opacity: .85;
-  font-size: 14px;
+.header small{
+display:block;
+font-size:11px;
+color:#c9b5ff;
+margin-top:4px;
 }
 
-.balance {
-  font-size: 36px;
-  font-weight: bold;
-  margin: 15px 0;
+/* Balance Card */
+.wallet-card{
+position:relative;
+overflow:hidden;
+background:linear-gradient(130deg,#6423d8,#a33cff,#7020d5);
+border:1px solid #c08aff;
+border-radius:27px;
+padding:26px 23px;
+box-shadow:0 12px 35px #0005;
 }
 
-.demo {
-  display: inline-block;
-  background: #ffffff25;
-  padding: 7px 12px;
-  border-radius: 20px;
-  font-size: 12px;
+.wallet-card:before{
+content:"";
+position:absolute;
+width:190px;
+height:190px;
+border-radius:50%;
+background:#ffffff12;
+right:-70px;
+top:-100px;
 }
 
-.section-title {
-  margin: 28px 0 15px;
-  font-size: 18px;
+.wallet-card:after{
+content:"";
+position:absolute;
+width:110px;
+height:110px;
+border-radius:50%;
+background:#ffffff08;
+right:35px;
+bottom:-65px;
 }
 
-.actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 15px;
+.balance-label{
+font-size:14px;
+color:#eadcff;
+position:relative;
+z-index:1;
 }
 
-.action {
-  background: white;
-  border-radius: 18px;
-  padding: 22px 15px;
-  text-align: center;
-  box-shadow: 0 5px 20px #00000008;
+.balance-row{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
+position:relative;
+z-index:1;
 }
 
-.action .icon {
-  font-size: 30px;
-  margin-bottom: 10px;
+.balance{
+font-size:clamp(32px,9vw,43px);
+font-weight:900;
+letter-spacing:-1px;
+margin:15px 0 19px;
+text-shadow:0 3px 15px #38008050;
+overflow-wrap:anywhere;
 }
 
-.action h3 {
-  font-size: 15px;
-  margin-bottom: 6px;
+.trophy{
+width:85px;
+height:85px;
+flex-shrink:0;
+filter:drop-shadow(0 7px 8px #3a006c70);
 }
 
-.action p {
-  font-size: 12px;
-  color: #777;
+.demo{
+display:inline-flex;
+align-items:center;
+gap:7px;
+background:#ffffff20;
+border:1px solid #ffffff30;
+padding:9px 13px;
+border-radius:30px;
+font-size:11px;
+font-weight:bold;
 }
 
-.history {
-  background: white;
-  padding: 20px;
-  border-radius: 18px;
+/* Summary */
+.summary-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:13px;
+margin-top:18px;
 }
 
-.history-row {
-  display: flex;
-  justify-content: space-between;
-  padding: 14px 0;
-  border-bottom: 1px solid #eee;
-  font-size: 14px;
+.summary-card{
+padding:18px 15px;
+border-radius:21px;
+border:1px solid #ffffff25;
+box-shadow:0 8px 20px #0003;
 }
 
-.history-row:last-child {
-  border-bottom: none;
+.summary-card:first-child{
+background:linear-gradient(145deg,#ed238d,#a50a8c);
 }
 
-.credit {
-  color: #16a36a;
-  font-weight: bold;
+.summary-card:last-child{
+background:linear-gradient(145deg,#148dff,#1749d6);
 }
 
-.note {
-  margin-top: 22px;
-  font-size: 12px;
-  color: #777;
-  text-align: center;
-  line-height: 1.6;
+.summary-icon{
+width:38px;
+height:38px;
+margin-bottom:12px;
+}
+
+.summary-label{
+font-size:12px;
+color:#f3eaff;
+}
+
+.summary-value{
+font-size:24px;
+font-weight:900;
+margin-top:8px;
+}
+
+/* Section */
+.section{
+margin-top:28px;
+}
+
+.section-heading{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:15px;
+}
+
+.section-heading h3{
+font-size:19px;
+}
+
+.section-heading span{
+font-size:11px;
+color:#d5c2ff;
+}
+
+/* Wallet services */
+.services{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:14px;
+}
+
+.service-card{
+position:relative;
+overflow:hidden;
+border:1px solid #ffffff30;
+border-radius:22px;
+padding:21px 16px;
+box-shadow:0 8px 22px #0003;
+}
+
+.service-card.reward{
+background:linear-gradient(145deg,#ff368d,#c00a88);
+}
+
+.service-card.transaction{
+background:linear-gradient(145deg,#00c991,#008a60);
+}
+
+.service-card svg{
+width:42px;
+height:42px;
+margin-bottom:13px;
+}
+
+.service-card h3{
+font-size:15px;
+margin-bottom:7px;
+}
+
+.service-card p{
+font-size:11px;
+line-height:1.5;
+color:#f3eaff;
+}
+
+/* Activity */
+.history{
+background:linear-gradient(145deg,#351079,#26105d);
+border:1px solid #ffffff25;
+padding:18px;
+border-radius:22px;
+box-shadow:0 8px 22px #0003;
+}
+
+.history-empty{
+text-align:center;
+padding:27px 8px;
+color:#cbb9ef;
+font-size:13px;
+}
+
+.history-empty svg{
+width:46px;
+height:46px;
+display:block;
+margin:0 auto 12px;
+color:#a58aff;
+}
+
+.history-row{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+padding:15px 0;
+border-bottom:1px solid #ffffff18;
+font-size:13px;
+}
+
+.history-row:last-child{
+border-bottom:none;
+}
+
+.history-info{
+display:flex;
+align-items:center;
+gap:12px;
+min-width:0;
+}
+
+.history-icon{
+width:39px;
+height:39px;
+border-radius:13px;
+display:flex;
+align-items:center;
+justify-content:center;
+background:#ffffff15;
+flex-shrink:0;
+}
+
+.history-icon svg{
+width:22px;
+height:22px;
+}
+
+.history-title{
+font-weight:bold;
+overflow-wrap:anywhere;
+}
+
+.history-date{
+font-size:10px;
+color:#c4b4e9;
+margin-top:5px;
+}
+
+.credit{
+color:#ffe04a;
+font-weight:900;
+white-space:nowrap;
+}
+
+/* Demo notice */
+.note{
+margin-top:20px;
+padding:14px;
+border:1px solid #ffffff20;
+background:#ffffff0b;
+border-radius:16px;
+text-align:center;
+font-size:11px;
+line-height:1.6;
+color:#cbb9ef;
+}
+
+/* Bottom Navigation */
+.bottom-nav{
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+z-index:20;
+height:82px;
+background:rgba(23,0,75,.97);
+backdrop-filter:blur(18px);
+border-top:1px solid #ffffff25;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:8px 5px calc(8px + env(safe-area-inset-bottom));
+box-shadow:0 -8px 25px #0003;
+}
+
+.nav-inner{
+width:100%;
+max-width:600px;
+height:100%;
+display:flex;
+align-items:center;
+justify-content:space-around;
+}
+
+.nav-item{
+flex:1;
+min-width:0;
+height:100%;
+position:relative;
+text-decoration:none;
+color:#b8acd8;
+display:flex;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+gap:4px;
+font-size:10px;
+font-weight:800;
+transition:.2s;
+}
+
+.nav-item svg{
+width:25px;
+height:25px;
+}
+
+.nav-item.active{
+color:var(--gold);
+}
+
+.nav-item.active:after{
+content:"";
+position:absolute;
+bottom:1px;
+width:23px;
+height:4px;
+border-radius:5px;
+background:var(--gold);
+box-shadow:0 0 10px #ffdc2780;
+}
+
+.nav-item:active{
+transform:scale(.94);
+}
+
+.play-wrap{
+flex:1;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.play-button{
+width:67px;
+height:67px;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+margin-top:-37px;
+background:linear-gradient(145deg,#d83bff,#7724e8);
+border:4px solid #bd71ff;
+box-shadow:0 7px 22px #0005,0 0 22px #a33aff70;
+color:white;
+text-decoration:none;
+transition:.2s;
+}
+
+.play-button:active{
+transform:scale(.9);
+}
+
+.play-button svg{
+width:29px;
+height:29px;
+margin-left:3px;
+}
+
+/* Responsive */
+@media(max-width:390px){
+body{
+padding:14px 12px calc(115px + env(safe-area-inset-bottom));
+}
+
+.header h2{
+font-size:21px;
+}
+
+.wallet-card{
+padding:23px 17px;
+}
+
+.trophy{
+width:68px;
+height:68px;
+}
+
+.summary-card{
+padding:15px 12px;
+}
+
+.summary-value{
+font-size:21px;
+}
+
+.service-card{
+padding:18px 12px;
+}
+
+.nav-item{
+font-size:9px;
+}
+
+.play-button{
+width:59px;
+height:59px;
+}
+}
+
+@media(prefers-reduced-motion:reduce){
+*{
+transition:none!important;
+}
 }
 </style>
 </head>
 
 <body>
 
+<!-- Header -->
 <div class="header">
-  <button class="back" onclick="history.back()">←</button>
-  <h2>My Wallet</h2>
+<button class="back" onclick="history.back()" aria-label="Go back">←</button>
+<div>
+<h2>My Wallet</h2>
+<small>Manage your QuizUp rewards</small>
+</div>
 </div>
 
+<!-- Balance -->
 <div class="wallet-card">
-  <p>Total Demo Balance</p>
-  <div class="balance" id="balance">₹0.00</div>
-  <span class="demo">DEMO WALLET • NO REAL MONEY</span>
+
+<div class="balance-label">Your Available Balance</div>
+
+<div class="balance-row">
+
+<div>
+<div class="balance" id="balance">₹0.00</div>
+<span class="demo">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<circle cx="12" cy="12" r="9"/>
+<path d="M8 12l3 3 5-6"/>
+</svg>
+Wallet
+</span>
 </div>
 
-<h3 class="section-title">Wallet Services</h3>
+<svg class="trophy" viewBox="0 0 100 100" fill="none">
+<path d="M30 12h40v12c0 20-10 30-20 30S30 44 30 24V12Z" fill="#FFCB22" stroke="#FFE98A" stroke-width="3"/>
+<path d="M30 20H13v10c0 12 10 19 22 18M70 20h17v10c0 12-10 19-22 18" stroke="#FFCB22" stroke-width="7" stroke-linecap="round"/>
+<path d="M43 53v13h14V53M35 70h30v9H35zM25 82h50v8H25z" fill="#FFB800" stroke="#FFD95B" stroke-width="2"/>
+<path d="m50 18 4 8 9 1-6 6 2 9-9-5-9 5 2-9-6-6 9-1z" fill="#FFF2A0"/>
+</svg>
 
-<div class="actions">
-  <div class="action">
-    <div class="icon">🎯</div>
-    <h3>Quiz Rewards</h3>
-    <p>Demo credits earned</p>
-  </div>
-
-  <div class="action">
-    <div class="icon">📊</div>
-    <h3>Transactions</h3>
-    <p>Reward history</p>
-  </div>
+</div>
 </div>
 
-<h3 class="section-title">Recent Activity</h3>
+<!-- Summary -->
+<div class="summary-grid">
+
+<div class="summary-card">
+<svg class="summary-icon" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 3v18M17 7H9a3 3 0 0 0 0 6h6a3 3 0 0 1 0 6H6"/>
+</svg>
+<div class="summary-label">Total Credits</div>
+<div class="summary-value" id="totalCredits">₹0.00</div>
+</div>
+
+<div class="summary-card">
+<svg class="summary-icon" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M3 12h18M12 3v18"/>
+<rect x="3" y="3" width="18" height="18" rx="4"/>
+<path d="m8 12 3 3 5-6"/>
+</svg>
+<div class="summary-label">Transactions</div>
+<div class="summary-value" id="transactionCount">0</div>
+</div>
+
+</div>
+
+<!-- Services -->
+<div class="section">
+
+<div class="section-heading">
+<h3>Wallet Services</h3>
+<span>Explore</span>
+</div>
+
+<div class="services">
+
+<div class="service-card reward">
+<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="12" cy="12" r="9"/>
+<path d="M9 9a3 3 0 1 1 5 2.2c-1.3 1-2 1.5-2 3.3M12 17.5v.1"/>
+</svg>
+<h3>Quiz Rewards</h3>
+<p>credits earned through quiz activities.</p>
+</div>
+
+<div class="service-card transaction">
+<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M4 5h16M4 12h16M4 19h16"/>
+<circle cx="8" cy="5" r="2" fill="#00b780"/>
+<circle cx="16" cy="12" r="2" fill="#00b780"/>
+<circle cx="10" cy="19" r="2" fill="#00b780"/>
+</svg>
+<h3>Transactions</h3>
+<p>Review your stored wallet activity.</p>
+</div>
+
+</div>
+</div>
+
+<!-- Activity -->
+<div class="section">
+
+<div class="section-heading">
+<h3>Recent Activity</h3>
+<span id="activityLabel">History</span>
+</div>
 
 <div class="history" id="history">
-  <p style="color:#888;text-align:center">No transactions yet</p>
+
+<div class="history-empty">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+<rect x="3" y="4" width="18" height="17" rx="2"/>
+<path d="M8 2v4M16 2v4M3 9h18M8 13h3M8 17h6"/>
+</svg>
+No transactions yet
 </div>
 
-<p class="note">
-This wallet stores simulated quiz credits in your browser.
-Credits are not real currency and cannot be withdrawn.
-</p>
+</div>
+</div>
+
+<div class="note">
+QuizUp Wallet is a demo interface. Displayed credits are virtual and do not represent real money, RBI-regulated funds, or actual payment transactions.
+</div>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav">
+<div class="nav-inner">
+
+<a class="nav-item" href="index.html">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="m3 10 9-7 9 7"/>
+<path d="M5 9v12h14V9"/>
+<path d="M9 21v-7h6v7"/>
+</svg>
+Home
+</a>
+
+<a class="nav-item active" href="wallet.html" aria-current="page">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<rect x="3" y="5" width="18" height="15" rx="2"/>
+<path d="M3 9h18M16 14h2"/>
+</svg>
+Wallet
+</a>
+
+<div class="play-wrap">
+<a class="play-button" href="quiz.html" aria-label="Play Quiz">
+<svg viewBox="0 0 24 24" fill="currentColor">
+<path d="M7 4.8c0-.8.9-1.3 1.6-.9l11 7.1c.6.4.6 1.3 0 1.7l-11 7.1c-.7.4-1.6-.1-1.6-.9V4.8Z"/>
+</svg>
+</a>
+</div>
+
+<a class="nav-item" href="withdrawal.html">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<rect x="3" y="5" width="18" height="14" rx="2"/>
+<path d="M3 10h18M8 15h3"/>
+<path d="m15 14 2 2 3-3"/>
+</svg>
+Withdrawal
+</a>
+
+<a class="nav-item" href="profile.html">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="12" cy="8" r="4"/>
+<path d="M4 21c0-4.2 3.6-7 8-7s8 2.8 8 7"/>
+</svg>
+Profile
+</a>
+
+</div>
+</nav>
 
 <script>
 const WALLET_KEY = "mainDemoWalletBalance";
 const HISTORY_KEY = "mainDemoWalletHistory";
 
-function getBalance() {
-  return Number(localStorage.getItem(WALLET_KEY) || 0);
+function getBalance(){
+return Number(localStorage.getItem(WALLET_KEY)||0);
 }
 
-function renderWallet() {
-  document.getElementById("balance").textContent =
-    "₹" + getBalance().toFixed(2);
+function renderWallet(){
 
-  const history = JSON.parse(
-    localStorage.getItem(HISTORY_KEY) || "[]"
-  );
+const balance=getBalance();
 
-  const box = document.getElementById("history");
+document.getElementById("balance").textContent=
+"₹"+balance.toFixed(2);
 
-  if (!history.length) {
-    box.innerHTML =
-      '<p style="color:#888;text-align:center">No transactions yet</p>';
-    return;
-  }
+document.getElementById("totalCredits").textContent=
+"₹"+balance.toFixed(2);
 
-  box.innerHTML = history.slice(0, 20).map(item => `
-    <div class="history-row">
-      <div>
-        <strong>${item.title}</strong><br>
-        <small style="color:#888">${item.date}</small>
-      </div>
-      <span class="credit">+₹${Number(item.amount).toFixed(2)}</span>
-    </div>
-  `).join("");
+let history=[];
+
+try{
+history=JSON.parse(localStorage.getItem(HISTORY_KEY)||"[]");
+if(!Array.isArray(history))history=[];
+}catch(e){
+history=[];
 }
+
+document.getElementById("transactionCount").textContent=
+history.length;
+
+const box=document.getElementById("history");
+
+if(!history.length){
+
+box.innerHTML=`
+<div class="history-empty">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+<rect x="3" y="4" width="18" height="17" rx="2"/>
+<path d="M8 2v4M16 2v4M3 9h18M8 13h3M8 17h6"/>
+</svg>
+No transactions yet
+</div>`;
+
+return;
+}
+
+box.innerHTML=history.slice(0,20).map(item=>`
+
+<div class="history-row">
+
+<div class="history-info">
+
+<div class="history-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke="#ffdc27" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 3v18M17 7H9a3 3 0 0 0 0 6h6a3 3 0 0 1 0 6H6"/>
+</svg>
+</div>
+
+<div>
+<div class="history-title">${escapeHTML(item.title||"Wallet Activity")}</div>
+<div class="history-date">${escapeHTML(item.date||"Demo transaction")}</div>
+</div>
+
+</div>
+
+<span class="credit">
++₹${Number(item.amount||0).toFixed(2)}
+</span>
+
+</div>
+
+`).join("");
+
+}
+
+function escapeHTML(value){
+return String(value).replace(/[&<>"']/g,function(char){
+return {
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+}[char];
+});
+}
+
+window.addEventListener("pageshow",renderWallet);
+window.addEventListener("storage",renderWallet);
 
 renderWallet();
 </script>
