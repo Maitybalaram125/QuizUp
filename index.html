@@ -4,249 +4,635 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Internet Pay</title>
+<title>QuizUp</title>
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:linear-gradient(180deg,#f0edff,#f8f8fc,#f5f4fb);color:#222;padding-bottom:85px}
-header{padding:22px 18px;display:flex;align-items:center;justify-content:space-between}
-.profile{display:flex;align-items:center;gap:12px;cursor:pointer}
-.avatar{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#6d43ff,#b19aff);display:flex;align-items:center;justify-content:center;color:white;font-size:23px;box-shadow:0 5px 15px #7048ee30;overflow:hidden;flex-shrink:0}
-.avatar img{width:100%;height:100%;object-fit:cover;display:block}
-.small{color:#777;font-size:13px;margin-bottom:4px}
+
+body{
+font-family:Arial,sans-serif;
+background:linear-gradient(160deg,#16004b,#270078,#100044);
+color:white;
+padding-bottom:110px;
+min-height:100vh;
+}
+
+header{
+padding:24px 18px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+}
+
+.brand{display:flex;align-items:center;gap:10px}
+
+.logo{
+width:48px;height:48px;border-radius:15px;
+background:linear-gradient(135deg,#ffdb35,#ff9f00);
+display:flex;align-items:center;justify-content:center;
+color:#42138d;
+}
+
+.brand h1{font-size:27px;font-weight:900}
+.brand span{color:#ffdc38}
+
+.profile{
+display:flex;align-items:center;gap:10px;
+cursor:pointer;
+}
+
+.avatar{
+width:43px;height:43px;border-radius:50%;
+background:linear-gradient(135deg,#8b4cff,#d7baff);
+display:flex;align-items:center;justify-content:center;
+overflow:hidden;font-size:22px;
+border:2px solid #ffdb35;
+flex-shrink:0;
+}
+
+.avatar img{width:100%;height:100%;object-fit:cover}
+
+.small{font-size:12px;color:#d1c1ff;margin-bottom:3px}
+.profile h3{font-size:14px}
+
 .container{padding:0 16px}
-.balance-card{background:linear-gradient(135deg,#6035e9,#8962f7,#a184ff);border-radius:24px;padding:27px 24px;color:white;box-shadow:0 12px 30px #7652e94a;position:relative;overflow:hidden}
-.balance-card:before{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:#ffffff12;right:-65px;top:-80px}
-.balance-title{font-size:14px;color:#eee7ff;position:relative}
-.balance{font-size:36px;font-weight:800;margin-top:12px;letter-spacing:.4px;position:relative}
-.section{margin-top:28px}
-.section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;padding:0 4px}
-.section-title h3{font-size:22px;font-weight:800}
-.quick-buttons{display:flex;gap:14px;width:100%}
-.quick-btn{flex:1;min-width:0;height:76px;border:none;border-radius:50px;color:white;font-size:17px;font-weight:800;letter-spacing:.2px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s;-webkit-tap-highlight-color:transparent}
-.quick-btn:active{transform:scale(.95)}
-.quiz-btn{background:linear-gradient(135deg,#e83e83,#c83be0);box-shadow:0 8px 20px #dc438b40}
-.withdraw-btn{background:linear-gradient(135deg,#10c981,#08b66d);box-shadow:0 8px 20px #10c98135}
-.quick-btn:before{content:"";position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(110deg,transparent,#ffffff30,transparent);transform:skewX(-20deg);animation:shine 4s infinite}
-@keyframes shine{0%{left:-100%}35%{left:150%}100%{left:150%}}
-.btn-icon{font-size:21px;position:relative;z-index:1}
-.btn-text{position:relative;z-index:1}
-.history-panel{background:linear-gradient(145deg,#fff,#fdfcff);border:1px solid #fff;border-radius:22px;padding:17px;box-shadow:0 8px 25px #00000006}
-.demo-notice{font-size:11px;color:#888;margin-bottom:12px}
-.history-window{height:300px;overflow:hidden;position:relative;contain:content}
-.history-track{will-change:transform}
-.withdraw-row{display:flex;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid #f1f1f6;min-height:72px}
-.flag{width:38px;height:38px;border-radius:50%;background:#fff3e0;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
-.user-info{flex:1;min-width:0}
-.user-name-row{display:flex;align-items:center;gap:5px;min-width:0}
-.user-name{font-size:13px;font-weight:bold;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.verified-badge{width:18px;height:18px;flex-shrink:0;display:inline-block}
-.user-date{color:#999;font-size:11px;margin-top:5px}
-.withdraw-right{text-align:right;flex-shrink:0}
-.amount{font-size:14px;font-weight:bold}
-.success{color:#20a464;font-size:11px;margin-top:5px}
-.demo-label{color:#999;font-size:9px;margin-top:2px}
-.bottom-nav{position:fixed;bottom:0;left:0;width:100%;background:#ffffffed;backdrop-filter:blur(15px);display:flex;justify-content:space-around;padding:13px 5px calc(13px + env(safe-area-inset-bottom));box-shadow:0 -5px 25px #00000008;z-index:10}
-.nav-item{color:#999;text-align:center;font-size:12px;flex:1;cursor:pointer}
-.nav-item.active{color:#7048ee;font-weight:bold}
-.nav-icon{font-size:21px;margin-bottom:5px}
-@media(max-width:360px){.quick-btn{font-size:14px;height:66px;gap:5px}.btn-icon{font-size:17px}}
+
+/* Balance */
+.balance-card{
+background:linear-gradient(130deg,#6423d8,#9a42fa,#6320d1);
+border:1px solid #bd8aff;
+border-radius:25px;padding:23px;
+box-shadow:0 12px 30px #0005;
+position:relative;overflow:hidden;
+display:flex;align-items:center;justify-content:space-between;
+}
+
+.balance-card:after{
+content:"";position:absolute;width:170px;height:170px;
+border-radius:50%;background:#ffffff12;right:-65px;top:-90px;
+}
+
+.balance-left{position:relative;z-index:1}
+.balance-title{font-size:14px;color:#e8d9ff}
+.balance{font-size:35px;font-weight:900;margin-top:10px}
+
+.trophy{
+font-size:57px;position:relative;z-index:1;
+filter:drop-shadow(0 5px 7px #0005);
+}
+
+.wallet-button{
+border:0;border-radius:30px;padding:13px 17px;
+background:linear-gradient(135deg,#ffe54a,#ffb800);
+color:#32106f;font-size:14px;font-weight:900;
+margin-top:12px;cursor:pointer;
+}
+
+/* Quiz banner */
+.quiz-banner{
+margin-top:22px;border-radius:24px;padding:22px 18px;
+background:linear-gradient(120deg,#26005d,#5900bf,#ec36a5);
+border:1px solid #9e4cff;
+min-height:180px;display:flex;align-items:center;
+justify-content:space-between;overflow:hidden;
+}
+
+.banner-text h2{font-size:25px;line-height:1.35}
+.banner-text h2 span{color:#ffdf32}
+.banner-text p{font-size:12px;color:#e6d5ff;margin-top:7px}
+
+.start-button{
+margin-top:17px;border:0;border-radius:30px;
+padding:13px 20px;background:#ffda27;color:#30105e;
+font-weight:900;font-size:15px;cursor:pointer;
+}
+
+.bulb{
+font-size:65px;
+filter:drop-shadow(0 5px 10px #ff9b00aa);
+}
+
+/* Quick access */
+.section{margin-top:27px}
+
+.section-title{
+display:flex;align-items:center;justify-content:space-between;
+margin-bottom:15px;padding:0 3px;
+}
+
+.section-title h3{font-size:19px}
+.section-title span{font-size:12px;color:#d8c2ff}
+
+.quick-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:10px;
+}
+
+.quick-card{
+border:1px solid #ffffff25;border-radius:19px;
+padding:15px 4px;text-align:center;cursor:pointer;
+color:white;box-shadow:0 7px 15px #0003;
+transition:transform .2s;
+}
+
+.quick-card:active{transform:scale(.94)}
+
+.quick-card svg{
+width:34px;height:34px;margin-bottom:8px;
+}
+
+.quick-card p{font-size:12px;font-weight:bold}
+
+.q-pink{background:linear-gradient(145deg,#ff318a,#bd0c85)}
+.q-green{background:linear-gradient(145deg,#00ce85,#008d54)}
+.q-blue{background:linear-gradient(145deg,#168bff,#1749d6)}
+.q-orange{background:linear-gradient(145deg,#ff9b19,#e75b00)}
+
+/* Recent Withdrawal */
+.history-panel{
+background:#ffffff12;
+border:1px solid #ffffff20;
+border-radius:20px;
+padding:15px;
+overflow:hidden;
+}
+
+.demo-notice{
+font-size:11px;
+color:#d9c9ff;
+margin-bottom:12px;
+}
+
+.history-window{
+height:260px;
+overflow:hidden;
+position:relative;
+}
+
+.withdraw-track{
+display:flex;
+flex-direction:column;
+will-change:transform;
+animation:withdrawScroll 24s linear infinite;
+}
+
+.history-window:hover .withdraw-track{
+animation-play-state:paused;
+}
+
+.withdraw-item{
+display:flex;
+align-items:center;
+gap:10px;
+padding:13px 0;
+min-height:65px;
+border-bottom:1px solid #ffffff20;
+}
+
+.withdraw-avatar{
+width:38px;
+height:38px;
+border-radius:50%;
+background:linear-gradient(135deg,#ffcf38,#ff8b00);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:19px;
+flex-shrink:0;
+}
+
+.withdraw-user{
+flex:1;
+min-width:0;
+font-size:13px;
+font-weight:bold;
+}
+
+.withdraw-sub{
+font-size:10px;
+color:#c4b1e8;
+margin-top:5px;
+}
+
+.withdraw-value{
+color:#ffdf35;
+font-size:14px;
+font-weight:bold;
+}
+
+@keyframes withdrawScroll{
+from{transform:translateY(0)}
+to{transform:translateY(-50%)}
+}
+
+/* Bottom Navigation */
+.bottom-nav{
+position:fixed;
+bottom:0;left:0;width:100%;
+height:82px;
+padding:8px 5px calc(8px + env(safe-area-inset-bottom));
+background:#17004bf2;
+backdrop-filter:blur(15px);
+border-top:1px solid #ffffff25;
+display:flex;
+align-items:center;
+justify-content:space-around;
+z-index:20;
+}
+
+.nav-item{
+flex:1;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+gap:4px;
+text-align:center;
+color:#c9b8eb;
+font-size:10px;
+font-weight:700;
+cursor:pointer;
+height:100%;
+position:relative;
+}
+
+.nav-item svg{
+width:24px;
+height:24px;
+display:block;
+}
+
+.nav-item.active{
+color:#ffdc27;
+}
+
+.nav-item.active:after{
+content:"";
+position:absolute;
+bottom:3px;
+width:22px;
+height:3px;
+border-radius:5px;
+background:#ffdc27;
+}
+
+.play-wrap{
+flex:1;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.play-button{
+width:61px;
+height:61px;
+border-radius:50%;
+background:linear-gradient(145deg,#d83bff,#7724e8);
+border:4px solid #bd71ff;
+box-shadow:0 0 20px #a33aff99;
+display:flex;
+align-items:center;
+justify-content:center;
+margin-top:-32px;
+cursor:pointer;
+transition:transform .2s;
+}
+
+.play-button:active{transform:scale(.9)}
+.play-button svg{width:27px;height:27px}
+
+@media(max-width:360px){
+.brand h1{font-size:23px}
+.balance{font-size:29px}
+.quick-grid{gap:7px}
+.quick-card p{font-size:10px}
+.banner-text h2{font-size:21px}
+.bulb{font-size:52px}
+.nav-item{font-size:9px}
+.play-button{width:57px;height:57px}
+}
+
+@media(prefers-reduced-motion:reduce){
+.withdraw-track{animation:none}
+}
 </style>
 </head>
 
 <body>
 
 <header>
+
+<div class="brand">
+<div class="logo">
+<svg viewBox="0 0 24 24" width="30" fill="none"
+stroke="currentColor" stroke-width="2">
+<path d="M8 21h8M12 17v4M5 4h14l2 5a9 9 0 0 1-18 0z"/>
+<path d="M5 9H2v2a4 4 0 0 0 4 4M19 9h3v2a4 4 0 0 1-4 4"/>
+<path d="m12 6 1.2 2.5 2.8.4-2 2 .5 2.8-2.5-1.3-2.5 1.3.5-2.8-2-2 2.8-.4z"/>
+</svg>
+</div>
+<h1>Quiz<span>Up</span></h1>
+</div>
+
 <div class="profile" onclick="openProfile()">
-<div class="avatar" id="homeAvatar">👤</div>
 <div>
 <div class="small">Welcome back</div>
-<h3 id="homeProfileName">Hi, Player!</h3>
+<h3 id="homeProfileName">Player!</h3>
 </div>
+<div class="avatar" id="homeAvatar">👤</div>
 </div>
-<div style="font-size:23px">🔔</div>
+
 </header>
 
 <div class="container">
 
+<!-- Balance -->
 <div class="balance-card">
-<div class="balance-title">Available Balance</div>
+<div class="balance-left">
+<div class="balance-title">Your Available Balance</div>
 <div class="balance" id="availableBalance">₹0.00</div>
+<button class="wallet-button" onclick="openWallet()">▣ &nbsp; Wallet</button>
+</div>
+<div class="trophy">🏆</div>
 </div>
 
+<!-- Quiz banner -->
+<div class="quiz-banner">
+<div class="banner-text">
+<h2>Play Quiz<br><span>Learn & Enjoy!</span></h2>
+<p>Challenge your brain every day.</p>
+<button class="start-button" onclick="openQuiz()">Start Quiz &nbsp; →</button>
+</div>
+<div class="bulb">💡</div>
+</div>
+
+<!-- Quick Access -->
 <div class="section">
-<div class="section-title"><h3>Quick Access</h3></div>
-<div class="quick-buttons">
-<button class="quick-btn quiz-btn" onclick="location.href='quiz.html'">
-<span class="btn-icon">🎯</span><span class="btn-text">Start Quiz</span>
-</button>
-<button class="quick-btn withdraw-btn" onclick="location.href='withdrawal.html'">
-<span class="btn-icon">💸</span><span class="btn-text">Withdrawal</span>
-</button>
+<div class="section-title">
+<h3>Quick Access</h3>
+<span onclick="openQuiz()">See All ›</span>
+</div>
+
+<div class="quick-grid">
+
+<div class="quick-card q-pink" onclick="openQuiz()">
+<svg viewBox="0 0 24 24" fill="none" stroke="white"
+stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M9 3a7 7 0 0 0-2 13v2h10v-2a7 7 0 0 0-2-13"/>
+<path d="M9 21h6M12 2v2M4 8H2M20 8h2M5 3l2 2M19 3l-2 2"/>
+<path d="M9 10c1-2 5-2 6 0M10 13h4"/>
+</svg>
+<p>Quiz</p>
+</div>
+
+<div class="quick-card q-green" onclick="openWallet()">
+<svg viewBox="0 0 24 24" fill="none" stroke="white"
+stroke-width="2" stroke-linejoin="round">
+<rect x="3" y="6" width="18" height="15" rx="2"/>
+<path d="M3 9V5a2 2 0 0 1 2-2h13M16 14h5"/>
+<circle cx="16" cy="14" r="1" fill="white"/>
+</svg>
+<p>Wallet</p>
+</div>
+
+<div class="quick-card q-blue" onclick="openHistory()">
+<svg viewBox="0 0 24 24" fill="none" stroke="white"
+stroke-width="2" stroke-linecap="round">
+<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+<path d="M3 3v5h5M12 7v5l4 2"/>
+</svg>
+<p>History</p>
+</div>
+
+<div class="quick-card q-orange" onclick="openWithdrawal()">
+<svg viewBox="0 0 24 24" fill="none" stroke="white"
+stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<rect x="3" y="5" width="18" height="14" rx="2"/>
+<path d="M3 10h18M8 15h3"/>
+<path d="m15 14 2 2 3-3"/>
+</svg>
+<p>Withdrawal</p>
+</div>
+
 </div>
 </div>
 
+<!-- Recent Withdrawal -->
 <div class="section">
 <div class="section-title">
 <h3>Recent Withdrawal</h3>
-<span style="color:#7651e9;font-size:13px">View All ›</span>
+<span>Live Withdrawal</span>
 </div>
+
 <div class="history-panel">
-<div class="demo-notice">Sample Daily Transactions — Real Payments</div>
-<div class="history-window">
-<div class="history-track" id="historyTrack"></div>
+<div class="demo-notice">
+Today Withdrawals — Real time Payments
 </div>
+
+<div class="history-window">
+<div class="withdraw-track" id="withdrawTrack"></div>
 </div>
 </div>
 </div>
 
-<div class="bottom-nav">
-<div class="nav-item active" onclick="goHome()"><div class="nav-icon">⌂</div>Home</div>
-<div class="nav-item" onclick="openTasks()"><div class="nav-icon">▣</div>Tasks</div>
-<div class="nav-item" onclick="openProfile()"><div class="nav-icon">♙</div>Profile</div>
 </div>
+
+<!-- Updated Bottom Navigation -->
+<nav class="bottom-nav">
+
+<!-- Home -->
+<div class="nav-item active" onclick="goHome()">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>
+</svg>
+Home
+</div>
+
+<!-- Wallet -->
+<div class="nav-item" onclick="openWallet()">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<rect x="3" y="5" width="18" height="16" rx="2"/>
+<path d="M3 9h18M16 14h.1"/>
+</svg>
+Wallet
+</div>
+
+<!-- Center Play -->
+<div class="play-wrap">
+<div class="play-button" onclick="openQuiz()">
+<svg viewBox="0 0 24 24" fill="white">
+<path d="M7 4.5c0-1 1.1-1.6 2-1l11 7c.9.6.9 1.9 0 2.5l-11 7c-.9.6-2 .1-2-1z"/>
+</svg>
+</div>
+</div>
+
+<!-- Withdrawal -->
+<div class="nav-item" onclick="openWithdrawal()">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<rect x="3" y="5" width="18" height="14" rx="2"/>
+<path d="M3 10h18M8 15h3"/>
+<path d="m15 14 2 2 3-3"/>
+</svg>
+Withdrawal
+</div>
+
+<!-- Profile -->
+<div class="nav-item" onclick="openProfile()">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+<circle cx="12" cy="8" r="4"/>
+<path d="M4 21a8 8 0 0 1 16 0"/>
+</svg>
+Profile
+</div>
+
+</nav>
 
 <script>
 const WALLET_KEY="mainDemoWalletBalance";
-const HISTORY_KEY="mainDemoWalletHistory";
 const PROFILE_KEY="internetPayProfile";
 
-/* Original wallet balance */
+/* Wallet Balance */
 function updateBalance(){
-    const balance=Number(localStorage.getItem(WALLET_KEY)||0);
-    document.getElementById("availableBalance").textContent=
-        "₹"+balance.toFixed(2);
+const balance=Number(localStorage.getItem(WALLET_KEY)||0);
+document.getElementById("availableBalance").textContent=
+"₹"+balance.toFixed(2);
 }
-updateBalance();
 
-/* Profile synchronization */
+/* Profile */
 function updateHomeProfile(){
-    const avatar=document.getElementById("homeAvatar");
-    const nameElement=document.getElementById("homeProfileName");
+const avatar=document.getElementById("homeAvatar");
+const nameElement=document.getElementById("homeProfileName");
 
-    try{
-        const profile=JSON.parse(
-            localStorage.getItem(PROFILE_KEY)||"{}"
-        );
+try{
+const profile=JSON.parse(localStorage.getItem(PROFILE_KEY)||"{}");
 
-        nameElement.textContent=profile.name
-            ? "Hi, "+profile.name
-            : "Hi, Player!";
+nameElement.textContent=profile.name||"Player!";
 
-        if(profile.photo){
-            if(avatar.dataset.photo===profile.photo)return;
+if(profile.photo){
+if(avatar.dataset.photo===profile.photo)return;
 
-            avatar.innerHTML="";
-
-            const img=document.createElement("img");
-            img.src=profile.photo;
-            img.alt="Profile Picture";
-
-            avatar.appendChild(img);
-            avatar.dataset.photo=profile.photo;
-        }else{
-            avatar.innerHTML="👤";
-            avatar.dataset.photo="";
-        }
-
-    }catch(error){
-        console.log("Profile could not be loaded",error);
-    }
+avatar.innerHTML="";
+const img=document.createElement("img");
+img.src=profile.photo;
+img.alt="Profile";
+avatar.appendChild(img);
+avatar.dataset.photo=profile.photo;
+}else{
+avatar.textContent="👤";
+avatar.dataset.photo="";
+}
+}catch(error){
+console.log("Profile loading error",error);
+}
 }
 
-updateHomeProfile();
+/* Demo Withdrawal Scrolling */
+function updateHistory(){
 
-window.addEventListener("pageshow",function(){
-    updateBalance();
-    updateHomeProfile();
-});
+const track=document.getElementById("withdrawTrack");
 
-window.addEventListener("storage",function(event){
-    if(!event.key || event.key===PROFILE_KEY){
-        updateHomeProfile();
-    }
-
-    if(!event.key || event.key===WALLET_KEY){
-        updateBalance();
-    }
-});
-
-/* Original Recent Withdrawal sample animation */
-const names=[
-"Rahul Sharma","Priya Singh","Amit Kumar","Sneha Das",
-"Rohit Verma","Pooja Yadav","Arjun Patel","Ananya Roy",
-"Vikash Gupta","Neha Sharma","Sourav Mondal","Riya Ghosh",
-"Karan Mehta","Simran Kaur","Rajesh Kumar","Moumita Das",
-"Deepak Singh","Kavita Patel","Abhishek Roy","Payal Sharma"
+const demoWithdrawals=[
+["Rahul Sharma",500],
+["Priya Singh",200],
+["Amit Kumar",700],
+["Sneha Das",300],
+["Rohit Verma",1000],
+["Pooja Yadav",150],
+["Arjun Patel",500],
+["Ananya Roy",200],
+["Vikash Gupta",700],
+["Neha Sharma",300]
 ];
 
-const amounts=[150,200,300,500,700,1000,1500,2000,3000];
-const track=document.getElementById("historyTrack");
+track.innerHTML="";
 
-const verifiedSVG=`
-<svg class="verified-badge" viewBox="0 0 100 100">
-<polygon fill="#42B7F5" points="50,2 61,10 74,5 81,18 95,22 94,36 100,50 92,62 95,76 81,82 74,95 61,90 50,99 39,90 26,95 19,82 5,76 8,62 0,50 8,38 5,24 19,18 26,5 39,10"/>
-<path d="M25 51 L43 69 L76 33" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>`;
+function createItems(){
 
-function createCard(name){
-    const amount=amounts[Math.floor(Math.random()*amounts.length)];
-    const card=document.createElement("div");
-    card.className="withdraw-row";
+demoWithdrawals.forEach(item=>{
 
-    card.innerHTML=`
-    <div class="flag">🇮🇳</div>
-    <div class="user-info">
-    <div class="user-name-row">
-    <div class="user-name">${name}</div>${verifiedSVG}
-    </div>
-    <div class="user-date">Today • transaction</div>
-    </div>
-    <div class="withdraw-right">
-    <div class="amount">₹${amount}</div>
-    <div class="success">✓ Successful</div>
-    <div class="demo-label"></div>
-    </div>`;
+const row=document.createElement("div");
+row.className="withdraw-item";
 
-    return card;
+const avatar=document.createElement("div");
+avatar.className="withdraw-avatar";
+avatar.textContent="👤";
+
+const info=document.createElement("div");
+info.className="withdraw-user";
+
+const name=document.createElement("div");
+name.textContent=item[0];
+
+const sub=document.createElement("div");
+sub.className="withdraw-sub";
+sub.textContent="Today Withdrawal";
+
+info.appendChild(name);
+info.appendChild(sub);
+
+const amount=document.createElement("div");
+amount.className="withdraw-value";
+amount.textContent="₹"+item[1];
+
+row.appendChild(avatar);
+row.appendChild(info);
+row.appendChild(amount);
+
+track.appendChild(row);
+
+});
 }
 
-names.forEach(name=>track.appendChild(createCard(name)));
-names.forEach(name=>track.appendChild(createCard(name)));
+/* Two identical lists for seamless scrolling */
+createItems();
+createItems();
 
-let position=0,previousTime=0;
-const speed=22;
-
-function animateScroll(time){
-    if(!previousTime)previousTime=time;
-
-    const delta=Math.min(time-previousTime,40);
-    previousTime=time;
-
-    const halfHeight=track.scrollHeight/2;
-
-    position+=speed*delta/1000;
-
-    if(position>=halfHeight)position-=halfHeight;
-
-    track.style.transform=`translate3d(0,-${position}px,0)`;
-    requestAnimationFrame(animateScroll);
 }
-
-requestAnimationFrame(animateScroll);
 
 /* Navigation */
 function goHome(){
-    location.href="index.html";
+location.href="index.html";
 }
 
-function openTasks(){
-    location.href="quiz.html";
+function openQuiz(){
+location.href="quiz.html";
+}
+
+function openWallet(){
+location.href="wallet.html";
+}
+
+function openHistory(){
+location.href="wallet.html";
 }
 
 function openProfile(){
-    location.href="profile.html";
+location.href="profile.html";
 }
+
+function openWithdrawal(){
+location.href="withdrawal.html";
+}
+
+function openTasks(){
+openQuiz();
+}
+
+/* Start */
+updateBalance();
+updateHomeProfile();
+updateHistory();
+
+window.addEventListener("pageshow",()=>{
+updateBalance();
+updateHomeProfile();
+});
+
+window.addEventListener("storage",()=>{
+updateBalance();
+updateHomeProfile();
+});
 </script>
 
 </body>
