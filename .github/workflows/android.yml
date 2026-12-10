@@ -33,6 +33,8 @@ jobs:
         run: |
           mkdir -p app/src/main/assets
           mkdir -p app/src/main/java/com/quizup/app
+          mkdir -p app/src/main/res/drawable
+          mkdir -p app/src/main/res/mipmap-anydpi-v26
 
           cp *.html app/src/main/assets/
 
@@ -43,19 +45,71 @@ jobs:
           done
 
           python3 - <<'PY'
-          from PIL import Image, ImageChops
+          from PIL import Image
           import os
 
           image = Image.open("icon.png").convert("RGBA")
 
-          # Remove transparent empty margins
-          alpha = image.getchannel("A")
-          bbox = alpha.getbbox()
+          # Extract foreground from the solid purple background
+          pixels = image.load()
+          w, h = image.size
 
+          # Flood-fill only background-colored pixels connected to edges
+          from collections import deque
+          seen = bytearray(w * h)
+          queue = deque()
+
+          def is_background(x, y):
+              r, g, b, a = pixels[x, y]
+              return (r > 55 and r < 145 and
+                      g < 35 and b > 130 and b < 230)
+
+          for x in range(w):
+              queue.append((x, 0))
+              queue.append((x, h - 1))
+          for y in range(h):
+              queue.append((0, y))
+              queue.append((w - 1, y))
+
+          while queue:
+              x, y = queue.popleft()
+              i = y * w + x
+              if seen[i]:
+                  continue
+              seen[i] = 1
+
+              if not is_background(x, y):
+                  continue
+
+              r, g, b, a = pixels[x, y]
+              pixels[x, y] = (r, g, b, 0)
+
+              for nx, ny in ((x-1,y),(x+1,y),(x,y-1),(x,y+1)):
+                  if 0 <= nx < w and 0 <= ny < h:
+                      ni = ny * w + nx
+                      if not seen[ni]:
+                          queue.append((nx, ny))
+
+          # Crop transparent margins around the logo
+          bbox = image.getchannel("A").getbbox()
           if bbox:
               image = image.crop(bbox)
 
-          # Make logo larger while keeping it centered
+          # Create large centered adaptive foreground
+          canvas_size = 432
+          canvas = Image.new("RGBA", (canvas_size, canvas_size), (0,0,0,0))
+
+          max_size = 380
+          image.thumbnail((max_size, max_size), Image.Resampling.LANCZOS)
+
+          x = (canvas_size - image.width) // 2
+          y = (canvas_size - image.height) // 2
+          canvas.alpha_composite(image, (x, y))
+
+          os.makedirs("app/src/main/res/drawable", exist_ok=True)
+          canvas.save("app/src/main/res/drawable/ic_launcher_foreground.png")
+
+          # Standard fallback icons
           sizes = {
               "mipmap-mdpi": 48,
               "mipmap-hdpi": 72,
@@ -67,22 +121,30 @@ jobs:
           for folder, size in sizes.items():
               path = f"app/src/main/res/{folder}"
               os.makedirs(path, exist_ok=True)
+              icon = Image.new("RGBA", (size, size), (91, 8, 168, 255))
+              fg = canvas.resize((size, size), Image.Resampling.LANCZOS)
+              icon.alpha_composite(fg)
+              icon.save(f"{path}/ic_launcher.png")
 
-              canvas = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-
-              # Use 88% of icon area
-              max_size = int(size * 0.88)
-              logo = image.copy()
-              logo.thumbnail((max_size, max_size), Image.Resampling.LANCZOS)
-
-              x = (size - logo.width) // 2
-              y = (size - logo.height) // 2
-
-              canvas.alpha_composite(logo, (x, y))
-              canvas.save(f"{path}/ic_launcher.png")
-
-          print("Large centered Qu icons created!")
+          print("Adaptive Qu icon created!")
           PY
+
+          cat > app/src/main/res/values.xml <<'EOF'
+          EOF
+
+          mkdir -p app/src/main/res/values
+          cat > app/src/main/res/values/colors.xml <<'EOF'
+          <resources>
+              <color name="ic_launcher_background">#5B08A8</color>
+          </resources>
+          EOF
+
+          cat > app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml <<'EOF'
+          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+              <background android:drawable="@color/ic_launcher_background"/>
+              <foreground android:drawable="@drawable/ic_launcher_foreground"/>
+          </adaptive-icon>
+          EOF
 
           cat > settings.gradle <<'EOF'
           pluginManagement {
@@ -122,8 +184,8 @@ jobs:
                   applicationId 'com.quizup.app'
                   minSdk 23
                   targetSdk 35
-                  versionCode 1
-                  versionName '1.0'
+                  versionCode 2
+                  versionName '1.1'
               }
           }
           EOF
@@ -131,14 +193,12 @@ jobs:
           cat > app/src/main/AndroidManifest.xml <<'EOF'
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
               <uses-permission android:name="android.permission.INTERNET"/>
-
               <application
                   android:theme="@android:style/Theme.Material.Light.NoActionBar"
                   android:label="QuizUp"
                   android:icon="@mipmap/ic_launcher"
                   android:roundIcon="@mipmap/ic_launcher"
                   android:usesCleartextTraffic="true">
-
                   <activity
                       android:name=".MainActivity"
                       android:exported="true">
@@ -166,7 +226,6 @@ jobs:
           import android.webkit.WebChromeClient.FileChooserParams;
 
           public class MainActivity extends Activity {
-
               WebView webView;
               ValueCallback<Uri[]> fileCallback;
               static final int FILE_REQUEST = 100;
@@ -174,7 +233,6 @@ jobs:
               @Override
               protected void onCreate(Bundle savedInstanceState) {
                   super.onCreate(savedInstanceState);
-
                   webView = new WebView(this);
                   setContentView(webView);
 
@@ -189,24 +247,20 @@ jobs:
                   webView.setWebChromeClient(new WebChromeClient() {
                       @Override
                       public boolean onShowFileChooser(
-                              WebView view,
-                              ValueCallback<Uri[]> callback,
-                              FileChooserParams params) {
-
+                          WebView view,
+                          ValueCallback<Uri[]> callback,
+                          FileChooserParams params) {
                           if (fileCallback != null) {
                               fileCallback.onReceiveValue(null);
                           }
-
                           fileCallback = callback;
                           Intent intent = params.createIntent();
-
                           try {
                               startActivityForResult(intent, FILE_REQUEST);
                           } catch (Exception e) {
                               fileCallback = null;
                               return false;
                           }
-
                           return true;
                       }
                   });
@@ -220,23 +274,16 @@ jobs:
 
               @Override
               protected void onActivityResult(
-                      int requestCode,
-                      int resultCode,
-                      Intent data) {
-
+                  int requestCode, int resultCode, Intent data) {
                   super.onActivityResult(requestCode, resultCode, data);
-
                   if (requestCode == FILE_REQUEST && fileCallback != null) {
                       Uri[] results = null;
-
                       if (resultCode == RESULT_OK && data != null) {
                           Uri selectedUri = data.getData();
-
                           if (selectedUri != null) {
                               results = new Uri[]{selectedUri};
                           }
                       }
-
                       fileCallback.onReceiveValue(results);
                       fileCallback = null;
                   }
